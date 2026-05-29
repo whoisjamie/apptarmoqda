@@ -16,15 +16,16 @@ final class JobSearchResponseDto {
 
   factory JobSearchResponseDto.fromJson(Map<String, dynamic> json) {
     final jobsJson = json['jobs'];
+    final jobs = jobsJson is List
+        ? jobsJson
+              .whereType<Map<String, dynamic>>()
+              .map(JobDto.fromJson)
+              .toList()
+        : const <JobDto>[];
 
     return JobSearchResponseDto(
-      jobs: jobsJson is List
-          ? jobsJson
-                .whereType<Map<String, dynamic>>()
-                .map(JobDto.fromJson)
-                .toList()
-          : const [],
-      total: _int(json['total']),
+      jobs: jobs,
+      total: _int(json['total'], fallback: jobs.length),
       page: _int(json['page'], fallback: 1),
       pages: _int(json['pages'], fallback: 1),
     );

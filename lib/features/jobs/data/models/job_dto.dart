@@ -33,34 +33,44 @@ final class JobDto {
   final bool isSaved;
 
   factory JobDto.fromJson(Map<String, dynamic> json) {
+    final normalizedJson = _normalizeJobJson(json);
+
     return JobDto(
-      id: _string(json['_id'] ?? json['id']),
-      title: _string(json['title'], fallback: 'Nomsiz vakansiya'),
-      description: _string(json['description'] ?? json['desc']),
+      id: _string(normalizedJson['_id'] ?? normalizedJson['id']),
+      title: _string(normalizedJson['title'], fallback: 'Nomsiz vakansiya'),
+      description: _string(
+        normalizedJson['description'] ?? normalizedJson['desc'],
+      ),
       company: CompanySummaryDto.fromJson(
-        json['company'] ??
-            json['business'] ??
-            json['biz'] ??
-            json['companyName'],
+        normalizedJson['company'] ??
+            normalizedJson['business'] ??
+            normalizedJson['biz'] ??
+            normalizedJson['companyName'],
       ),
-      salaryLabel: _salaryLabel(json),
-      locationLabel: _locationLabel(json),
+      salaryLabel: _salaryLabel(normalizedJson),
+      locationLabel: _locationLabel(normalizedJson),
       workLocationLabel: _workLocationLabel(
-        json['location'] ?? json['workLocation'],
+        normalizedJson['location'] ?? normalizedJson['workLocation'],
       ),
-      typeLabel: _jobTypeLabel(json['type'] ?? json['jobtype']),
+      typeLabel: _jobTypeLabel(
+        normalizedJson['type'] ?? normalizedJson['jobtype'],
+      ),
       experienceLabel: _experienceLabel(
-        json['experienceLevel'] ?? json['experience'],
+        normalizedJson['experienceLevel'] ?? normalizedJson['experience'],
       ),
-      requirements: _stringList(json['requirements'] ?? json['reqs']),
+      requirements: _stringList(
+        normalizedJson['requirements'] ?? normalizedJson['reqs'],
+      ),
       responsibilities: _stringList(
-        json['responsibilities'] ?? json['tasks'] ?? json['duties'],
+        normalizedJson['responsibilities'] ??
+            normalizedJson['tasks'] ??
+            normalizedJson['duties'],
       ),
-      createdAt: DateTime.tryParse(_string(json['createdAt'])),
+      createdAt: DateTime.tryParse(_string(normalizedJson['createdAt'])),
       isSaved:
-          json['saved'] == true ||
-          json['isSaved'] == true ||
-          json['bookmarked'] == true,
+          normalizedJson['saved'] == true ||
+          normalizedJson['isSaved'] == true ||
+          normalizedJson['bookmarked'] == true,
     );
   }
 
@@ -96,6 +106,21 @@ final class JobDto {
     final min = _number(json['salaryMin'] ?? json['min']);
     final max = _number(json['salaryMax'] ?? json['max']);
     return _rangeLabel(min, max);
+  }
+
+  static Map<String, dynamic> _normalizeJobJson(Map<String, dynamic> json) {
+    final nested = json['job'] ?? json['post'] ?? json['vacancy'];
+    if (nested is Map<String, dynamic>) {
+      return {
+        ...json,
+        ...nested,
+        if (json['saved'] == true ||
+            json['isSaved'] == true ||
+            json['bookmarked'] == true)
+          'saved': true,
+      };
+    }
+    return json;
   }
 
   static String _rangeLabel(num? min, num? max) {
