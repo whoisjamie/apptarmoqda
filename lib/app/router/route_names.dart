@@ -14,6 +14,15 @@ abstract final class RouteNames {
   static const saved = 'saved';
   static const inbox = 'inbox';
   static const profile = 'profile';
+  static const profileEditBasic = 'profileEditBasic';
+  static const profileContact = 'profileContact';
+  static const profileExperience = 'profileExperience';
+  static const profileExperienceEdit = 'profileExperienceEdit';
+  static const profileEducation = 'profileEducation';
+  static const profileEducationEdit = 'profileEducationEdit';
+  static const profileSkills = 'profileSkills';
+  static const profileJobPreferences = 'profileJobPreferences';
+  static const resumeUpload = 'resumeUpload';
 }
 
 abstract final class RoutePaths {
@@ -32,6 +41,26 @@ abstract final class RoutePaths {
   static const saved = '/saved';
   static const inbox = '/inbox';
   static const profile = '/profile';
+  static const profileEditBasic = '/profile/edit-basic';
+  static const profileContact = '/profile/contact';
+  static const profileExperience = '/profile/experience';
+  static const profileExperienceEditPath = '/profile/experience/edit';
+  static const profileEducation = '/profile/education';
+  static const profileEducationEditPath = '/profile/education/edit';
+  static const profileSkills = '/profile/skills';
+  static const profileJobPreferences = '/profile/job-preferences';
+  static const resumeUpload = '/profile/resume-upload';
 
   static String jobDetail(String id) => '/jobs/$id';
+  static String profileExperienceEdit({int? index}) {
+    return index == null
+        ? profileExperienceEditPath
+        : '$profileExperienceEditPath?index=$index';
+  }
+
+  static String profileEducationEdit({int? index}) {
+    return index == null
+        ? profileEducationEditPath
+        : '$profileEducationEditPath?index=$index';
+  }
 }

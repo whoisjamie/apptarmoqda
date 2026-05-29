@@ -12,12 +12,22 @@ import '../../features/auth/presentation/screens/otp_verify_screen.dart';
 import '../../features/auth/presentation/screens/phone_signup_screen.dart';
 import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
+import '../../features/auth/presentation/controllers/auth_controller.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/jobs/presentation/screens/job_detail_screen.dart';
 import '../../features/jobs/presentation/screens/search_screen.dart';
 import '../../features/messaging/presentation/inbox_screen.dart';
+import '../../features/resume/presentation/screens/edit_basic_info_screen.dart';
+import '../../features/resume/presentation/screens/edit_contact_screen.dart';
+import '../../features/resume/presentation/screens/edit_education_screen.dart';
+import '../../features/resume/presentation/screens/edit_experience_screen.dart';
+import '../../features/resume/presentation/screens/education_list_screen.dart';
+import '../../features/resume/presentation/screens/experience_list_screen.dart';
+import '../../features/resume/presentation/screens/job_preferences_screen.dart';
+import '../../features/resume/presentation/screens/profile_screen.dart';
+import '../../features/resume/presentation/screens/resume_upload_screen.dart';
+import '../../features/resume/presentation/screens/skills_languages_screen.dart';
 import '../../features/saved_jobs/presentation/screens/saved_jobs_screen.dart';
-import '../../features/settings/presentation/profile_screen.dart';
 import '../../features/shell/presentation/shell_screen.dart';
 import 'route_names.dart';
 
@@ -36,6 +46,71 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? '';
           return JobDetailScreen(jobId: id);
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileEditBasic,
+        name: RouteNames.profileEditBasic,
+        builder: (context, state) {
+          return _resumeRoute(ref, const EditBasicInfoScreen());
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileContact,
+        name: RouteNames.profileContact,
+        builder: (context, state) {
+          return _resumeRoute(ref, const EditContactScreen());
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileExperience,
+        name: RouteNames.profileExperience,
+        builder: (context, state) {
+          return _resumeRoute(ref, const ExperienceListScreen());
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileExperienceEditPath,
+        name: RouteNames.profileExperienceEdit,
+        builder: (context, state) {
+          final index = int.tryParse(state.uri.queryParameters['index'] ?? '');
+          return _resumeRoute(ref, EditExperienceScreen(index: index));
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileEducation,
+        name: RouteNames.profileEducation,
+        builder: (context, state) {
+          return _resumeRoute(ref, const EducationListScreen());
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileEducationEditPath,
+        name: RouteNames.profileEducationEdit,
+        builder: (context, state) {
+          final index = int.tryParse(state.uri.queryParameters['index'] ?? '');
+          return _resumeRoute(ref, EditEducationScreen(index: index));
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileSkills,
+        name: RouteNames.profileSkills,
+        builder: (context, state) {
+          return _resumeRoute(ref, const SkillsLanguagesScreen());
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.profileJobPreferences,
+        name: RouteNames.profileJobPreferences,
+        builder: (context, state) {
+          return _resumeRoute(ref, const JobPreferencesScreen());
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.resumeUpload,
+        name: RouteNames.resumeUpload,
+        builder: (context, state) {
+          return _resumeRoute(ref, const ResumeUploadScreen());
         },
       ),
       GoRoute(
@@ -138,3 +213,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     },
   );
 });
+
+Widget _resumeRoute(Ref ref, Widget child) {
+  final authState = ref.read(authControllerProvider);
+  if (!authState.isAuthenticated) {
+    return const ProfileScreen();
+  }
+  return child;
+}
