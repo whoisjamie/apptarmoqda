@@ -13,6 +13,7 @@ final class Job {
     required this.experienceLabel,
     this.requirements = const [],
     this.responsibilities = const [],
+    this.screeningQuestions = const [],
     this.createdAt,
     this.isSaved = false,
   });
@@ -28,6 +29,7 @@ final class Job {
   final String experienceLabel;
   final List<String> requirements;
   final List<String> responsibilities;
+  final List<String> screeningQuestions;
   final DateTime? createdAt;
   final bool isSaved;
 
@@ -44,6 +46,7 @@ final class Job {
       experienceLabel: experienceLabel,
       requirements: requirements,
       responsibilities: responsibilities,
+      screeningQuestions: screeningQuestions,
       createdAt: createdAt,
       isSaved: isSaved ?? this.isSaved,
     );

@@ -9,6 +9,11 @@ abstract final class RouteNames {
   static const forgotOtp = 'forgotOtp';
   static const forgotReset = 'forgotReset';
   static const jobDetail = 'jobDetail';
+  static const jobApply = 'jobApply';
+  static const applications = 'applications';
+  static const applicationDetail = 'applicationDetail';
+  static const applicationSuccess = 'applicationSuccess';
+  static const interviews = 'interviews';
   static const home = 'home';
   static const search = 'search';
   static const saved = 'saved';
@@ -36,6 +41,11 @@ abstract final class RoutePaths {
   static const forgotOtp = '/auth/forgot-otp';
   static const forgotReset = '/auth/forgot-reset';
   static const jobDetailPattern = '/jobs/:id';
+  static const jobApplyPattern = '/jobs/:id/apply';
+  static const applications = '/applications';
+  static const applicationDetailPattern = '/applications/:id';
+  static const applicationSuccessPath = '/applications/success';
+  static const interviews = '/interviews';
   static const home = '/home';
   static const search = '/search';
   static const saved = '/saved';
@@ -52,6 +62,25 @@ abstract final class RoutePaths {
   static const resumeUpload = '/profile/resume-upload';
 
   static String jobDetail(String id) => '/jobs/$id';
+  static String jobApply(String id) => '/jobs/$id/apply';
+  static String applicationDetail(String id) => '/applications/$id';
+  static String applicationSuccess({
+    String? id,
+    String? title,
+    String? company,
+  }) {
+    final query = Uri(
+      queryParameters: {
+        if (id != null && id.isNotEmpty) 'id': id,
+        if (title != null && title.isNotEmpty) 'title': title,
+        if (company != null && company.isNotEmpty) 'company': company,
+      },
+    ).query;
+    return query.isEmpty
+        ? applicationSuccessPath
+        : '$applicationSuccessPath?$query';
+  }
+
   static String profileExperienceEdit({int? index}) {
     return index == null
         ? profileExperienceEditPath

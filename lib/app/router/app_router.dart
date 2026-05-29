@@ -13,6 +13,11 @@ import '../../features/auth/presentation/screens/phone_signup_screen.dart';
 import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/auth/presentation/controllers/auth_controller.dart';
+import '../../features/applications/presentation/screens/application_detail_screen.dart';
+import '../../features/applications/presentation/screens/application_success_screen.dart';
+import '../../features/applications/presentation/screens/applications_screen.dart';
+import '../../features/applications/presentation/screens/apply_screen.dart';
+import '../../features/applications/presentation/screens/interviews_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/jobs/presentation/screens/job_detail_screen.dart';
 import '../../features/jobs/presentation/screens/search_screen.dart';
@@ -47,6 +52,43 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final id = state.pathParameters['id'] ?? '';
           return JobDetailScreen(jobId: id);
         },
+      ),
+      GoRoute(
+        path: RoutePaths.jobApplyPattern,
+        name: RouteNames.jobApply,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          return _authRoute(ref, ApplyScreen(postId: id));
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.applicationSuccessPath,
+        name: RouteNames.applicationSuccess,
+        builder: (context, state) {
+          return ApplicationSuccessScreen(
+            applicationId: state.uri.queryParameters['id'],
+            jobTitle: state.uri.queryParameters['title'],
+            companyName: state.uri.queryParameters['company'],
+          );
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.applications,
+        name: RouteNames.applications,
+        builder: (context, state) => const ApplicationsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.applicationDetailPattern,
+        name: RouteNames.applicationDetail,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          return _authRoute(ref, ApplicationDetailScreen(applicationId: id));
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.interviews,
+        name: RouteNames.interviews,
+        builder: (context, state) => const InterviewsScreen(),
       ),
       GoRoute(
         path: RoutePaths.profileEditBasic,
@@ -215,6 +257,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 });
 
 Widget _resumeRoute(Ref ref, Widget child) {
+  return _authRoute(ref, child);
+}
+
+Widget _authRoute(Ref ref, Widget child) {
   final authState = ref.read(authControllerProvider);
   if (!authState.isAuthenticated) {
     return const ProfileScreen();

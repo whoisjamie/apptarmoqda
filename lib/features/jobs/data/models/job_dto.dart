@@ -14,6 +14,7 @@ final class JobDto {
     required this.experienceLabel,
     this.requirements = const [],
     this.responsibilities = const [],
+    this.screeningQuestions = const [],
     this.createdAt,
     this.isSaved = false,
   });
@@ -29,6 +30,7 @@ final class JobDto {
   final String experienceLabel;
   final List<String> requirements;
   final List<String> responsibilities;
+  final List<String> screeningQuestions;
   final DateTime? createdAt;
   final bool isSaved;
 
@@ -66,6 +68,9 @@ final class JobDto {
             normalizedJson['tasks'] ??
             normalizedJson['duties'],
       ),
+      screeningQuestions: _questions(
+        normalizedJson['questions'] ?? normalizedJson['screeningQuestions'],
+      ),
       createdAt: DateTime.tryParse(_string(normalizedJson['createdAt'])),
       isSaved:
           normalizedJson['saved'] == true ||
@@ -87,6 +92,7 @@ final class JobDto {
       experienceLabel: experienceLabel,
       requirements: requirements,
       responsibilities: responsibilities,
+      screeningQuestions: screeningQuestions,
       createdAt: createdAt,
       isSaved: isSaved,
     );
@@ -205,6 +211,21 @@ final class JobDto {
     if (value is List) {
       return value
           .map((item) => item.toString().trim())
+          .where((item) => item.isNotEmpty)
+          .toList();
+    }
+    return const [];
+  }
+
+  static List<String> _questions(Object? value) {
+    if (value is List) {
+      return value
+          .map((item) {
+            if (item is Map<String, dynamic>) {
+              return _string(item['question'] ?? item['title'] ?? item['text']);
+            }
+            return item.toString().trim();
+          })
           .where((item) => item.isNotEmpty)
           .toList();
     }

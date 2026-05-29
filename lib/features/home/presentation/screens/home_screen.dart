@@ -93,6 +93,7 @@ class _AuthenticatedHomeViewState
                         label: 'Arizalar',
                         value: dashboard.stats.applications,
                         icon: Icons.assignment_outlined,
+                        onTap: () => context.push(RoutePaths.applications),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       DashboardStatCard(
@@ -105,6 +106,7 @@ class _AuthenticatedHomeViewState
                         label: 'Suhbatlar',
                         value: dashboard.stats.interviews,
                         icon: Icons.event_available_outlined,
+                        onTap: () => context.push(RoutePaths.interviews),
                       ),
                     ],
                   ),

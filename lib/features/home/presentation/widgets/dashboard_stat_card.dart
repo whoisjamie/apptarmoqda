@@ -8,12 +8,14 @@ class DashboardStatCard extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
+    this.onTap,
     super.key,
   });
 
   final String label;
   final int value;
   final IconData icon;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +23,7 @@ class DashboardStatCard extends StatelessWidget {
 
     return Expanded(
       child: AppCard(
+        onTap: onTap,
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

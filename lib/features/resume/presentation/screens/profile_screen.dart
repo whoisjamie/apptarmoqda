@@ -147,6 +147,20 @@ class _AuthenticatedProfileViewState
                   preferences: resume.jobPreferences,
                   onTap: () => context.push(RoutePaths.profileJobPreferences),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                ResumeSectionCard(
+                  icon: Icons.assignment_outlined,
+                  title: 'Arizalar',
+                  subtitle: 'Yuborilgan arizalarni kuzatish',
+                  onTap: () => context.push(RoutePaths.applications),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                ResumeSectionCard(
+                  icon: Icons.event_available_outlined,
+                  title: 'Suhbatlar',
+                  subtitle: 'Rejalashtirilgan suhbatlar',
+                  onTap: () => context.push(RoutePaths.interviews),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 DangerButton(
                   label: 'Chiqish',
