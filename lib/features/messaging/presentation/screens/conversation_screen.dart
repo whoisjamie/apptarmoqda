@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/router/route_names.dart';
+import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/widgets/widgets.dart';
+import '../../../auth/presentation/controllers/auth_controller.dart';
+import '../../../auth/presentation/controllers/auth_state.dart';
+import '../controllers/conversation_controller.dart';
+import '../controllers/inbox_controller.dart';
+import '../widgets/archive_conversation_sheet.dart';
+import '../widgets/message_bubble.dart';
+import '../widgets/message_input_bar.dart';
+
+class ConversationScreen extends ConsumerStatefulWidget {
+  const ConversationScreen({required this.conversationId, super.key});
+
+  final String conversationId;
+
+  @override
+  ConsumerState<ConversationScreen> createState() => _ConversationScreenState();
+}
+
+class _ConversationScreenState extends ConsumerState<ConversationScreen> {
+  bool _loaded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final authState = ref.watch(authControllerProvider);
+    final state = ref.watch(
+      conversationControllerProvider(widget.conversationId),
+    );
+    final conversation = state.conversation;
+
+    if (authState.status == AuthStatus.unknown) {
+      return const TarmoqdaScaffold(
+        title: 'Suhbat',
+        body: AppLoadingView(message: 'Sessiya tekshirilmoqda...'),
+      );
+    }
+
+    if (!authState.isAuthenticated) {
+      _loaded = false;
+      return TarmoqdaScaffold(
+        title: 'Suhbat',
+        body: AppEmptyState(
+          icon: Icons.lock_outline_rounded,
+          title: 'Tizimga kiring',
+          message: 'Xabarlarni ko‘rish uchun tizimga kiring.',
+          actionLabel: 'Kirish',
+          onAction: () => context.go(RoutePaths.signIn),
+        ),
+      );
+    }
+
+    if (!_loaded) {
+      _loaded = true;
+      Future.microtask(
+        () => ref
+            .read(
+              conversationControllerProvider(widget.conversationId).notifier,
+            )
+            .load(),
+      );
+    }
+
+    return TarmoqdaScaffold(
+      title: conversation?.title ?? 'Suhbat',
+      actions: [
+        IconButton(
+          tooltip: 'Arxivlash',
+          onPressed: conversation == null
+              ? null
+              : () => _showArchiveSheet(context, state.isArchiving),
+          icon: const Icon(Icons.archive_outlined),
+        ),
+      ],
+      padding: EdgeInsets.zero,
+      bottomNavigationBar: MessageInputBar(
+        isSending: state.isSending,
+        onSend: (text) async {
+          final sent = await ref
+              .read(
+                conversationControllerProvider(widget.conversationId).notifier,
+              )
+              .send(text);
+          if (context.mounted && sent) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Xabar yuborildi.')));
+          }
+          return sent;
+        },
+      ),
+      body: state.isLoading
+          ? const AppLoadingView(message: 'Suhbat yuklanmoqda...')
+          : state.errorMessage != null && conversation == null
+          ? AppErrorView(
+              message: state.errorMessage!,
+              onRetry: () => ref
+                  .read(
+                    conversationControllerProvider(
+                      widget.conversationId,
+                    ).notifier,
+                  )
+                  .load(),
+            )
+          : ListView(
+              padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
+              children: [
+                if (conversation?.jobTitle.isNotEmpty ?? false) ...[
+                  AppInfoBanner(
+                    title: 'Vakansiya',
+                    message: conversation!.jobTitle,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                if (state.errorMessage != null) ...[
+                  AppWarningBanner(
+                    title: 'Suhbat xatosi',
+                    message: state.errorMessage!,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
+                const AppInfoBanner(
+                  title: 'Suhbat tarixi',
+                  message:
+                      'To‘liq suhbat tarixi API orqali qaytmasa, oxirgi xabar ko‘rsatiladi.',
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                if (conversation == null || conversation.messages.isEmpty)
+                  const AppEmptyState(
+                    title: 'Xabar yo‘q',
+                    message: 'Bu suhbatda ko‘rsatiladigan xabar topilmadi.',
+                    icon: Icons.chat_bubble_outline_rounded,
+                  )
+                else
+                  ...conversation.messages.map(
+                    (message) => MessageBubble(message: message),
+                  ),
+              ],
+            ),
+    );
+  }
+
+  void _showArchiveSheet(BuildContext context, bool isArchiving) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: false,
+      builder: (sheetContext) {
+        return ArchiveConversationSheet(
+          isLoading: isArchiving,
+          onArchive: () async {
+            final archived = await ref
+                .read(
+                  conversationControllerProvider(
+                    widget.conversationId,
+                  ).notifier,
+                )
+                .archive();
+            if (!context.mounted || !archived) return;
+            Navigator.of(sheetContext).pop();
+            ref
+                .read(inboxControllerProvider.notifier)
+                .removeConversation(widget.conversationId);
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Suhbat arxivlandi.')));
+            context.go(RoutePaths.inbox);
+          },
+        );
+      },
+    );
+  }
+}

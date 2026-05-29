@@ -21,7 +21,9 @@ import '../../features/applications/presentation/screens/interviews_screen.dart'
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/jobs/presentation/screens/job_detail_screen.dart';
 import '../../features/jobs/presentation/screens/search_screen.dart';
-import '../../features/messaging/presentation/inbox_screen.dart';
+import '../../features/messaging/presentation/screens/conversation_screen.dart';
+import '../../features/messaging/presentation/screens/inbox_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/resume/presentation/screens/edit_basic_info_screen.dart';
 import '../../features/resume/presentation/screens/edit_contact_screen.dart';
 import '../../features/resume/presentation/screens/edit_education_screen.dart';
@@ -89,6 +91,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.interviews,
         name: RouteNames.interviews,
         builder: (context, state) => const InterviewsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.conversationPattern,
+        name: RouteNames.conversation,
+        builder: (context, state) {
+          final id = state.pathParameters['conversationId'] ?? '';
+          return ConversationScreen(conversationId: id);
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.notifications,
+        name: RouteNames.notifications,
+        builder: (context, state) => const NotificationsScreen(),
       ),
       GoRoute(
         path: RoutePaths.profileEditBasic,

@@ -161,6 +161,13 @@ class _AuthenticatedProfileViewState
                   subtitle: 'Rejalashtirilgan suhbatlar',
                   onTap: () => context.push(RoutePaths.interviews),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                ResumeSectionCard(
+                  icon: Icons.notifications_none_rounded,
+                  title: 'Bildirishnomalar',
+                  subtitle: 'TARMOQDA yangiliklari va eslatmalari',
+                  onTap: () => context.push(RoutePaths.notifications),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 DangerButton(
                   label: 'Chiqish',
