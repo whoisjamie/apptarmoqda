@@ -6,6 +6,8 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
+import '../../../reports/domain/entities/report_target_type.dart';
+import '../../../reports/presentation/widgets/report_bottom_sheet.dart';
 import '../controllers/job_action_result.dart';
 import '../controllers/job_detail_controller.dart';
 import '../widgets/job_detail_header.dart';
@@ -63,13 +65,7 @@ class JobDetailScreen extends ConsumerWidget {
                     );
                   },
                   onReportTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Shikoyat yuborish keyingi bosqichda qo‘shiladi.',
-                        ),
-                      ),
-                    );
+                    _showReportSheet(context, job.id);
                   },
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -104,28 +100,42 @@ class JobDetailScreen extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.lg),
                 JobDetailSection(
                   title: 'Kompaniya',
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        child: Text(job.company.name.characters.first),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              job.company.name,
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            if (job.company.isVerified) ...[
-                              const SizedBox(height: AppSpacing.xs),
-                              const VerifiedBadge(),
-                            ],
-                          ],
+                  child: InkWell(
+                    onTap: () {
+                      if (job.company.id.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Kompaniya profili mavjud emas'),
+                          ),
+                        );
+                        return;
+                      }
+                      context.push(RoutePaths.company(job.company.id));
+                    },
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          child: Text(job.company.name.characters.first),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                job.company.name,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              if (job.company.isVerified) ...[
+                                const SizedBox(height: AppSpacing.xs),
+                                const VerifiedBadge(),
+                              ],
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right_rounded),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -171,6 +181,28 @@ class JobDetailScreen extends ConsumerWidget {
     }
 
     context.push(RoutePaths.jobApply(jobId));
+  }
+
+  Future<void> _showReportSheet(BuildContext context, String targetId) async {
+    final submitted = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: ReportBottomSheet(
+          targetId: targetId,
+          targetType: ReportTargetType.post,
+        ),
+      ),
+    );
+    if (!context.mounted || submitted != true) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+      ),
+    );
   }
 }
 

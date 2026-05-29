@@ -7,6 +7,8 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
+import '../../../reports/domain/entities/report_target_type.dart';
+import '../../../reports/presentation/widgets/report_bottom_sheet.dart';
 import '../controllers/conversation_controller.dart';
 import '../controllers/inbox_controller.dart';
 import '../widgets/archive_conversation_sheet.dart';
@@ -74,6 +76,13 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               ? null
               : () => _showArchiveSheet(context, state.isArchiving),
           icon: const Icon(Icons.archive_outlined),
+        ),
+        IconButton(
+          tooltip: 'Shikoyat qilish',
+          onPressed: conversation == null
+              ? null
+              : () => _showReportSheet(context, widget.conversationId),
+          icon: const Icon(Icons.flag_outlined),
         ),
       ],
       padding: EdgeInsets.zero,
@@ -171,6 +180,28 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
           },
         );
       },
+    );
+  }
+
+  Future<void> _showReportSheet(BuildContext context, String targetId) async {
+    final submitted = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: ReportBottomSheet(
+          targetId: targetId,
+          targetType: ReportTargetType.conversation,
+        ),
+      ),
+    );
+    if (!context.mounted || submitted != true) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+      ),
     );
   }
 }

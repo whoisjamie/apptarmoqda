@@ -20,6 +20,10 @@ abstract final class RouteNames {
   static const inbox = 'inbox';
   static const conversation = 'conversation';
   static const notifications = 'notifications';
+  static const companies = 'companies';
+  static const companyProfile = 'companyProfile';
+  static const reports = 'reports';
+  static const safety = 'safety';
   static const profile = 'profile';
   static const profileEditBasic = 'profileEditBasic';
   static const profileContact = 'profileContact';
@@ -54,6 +58,10 @@ abstract final class RoutePaths {
   static const inbox = '/inbox';
   static const conversationPattern = '/inbox/:conversationId';
   static const notifications = '/notifications';
+  static const companies = '/companies';
+  static const companyProfilePattern = '/companies/:id';
+  static const reports = '/reports';
+  static const safety = '/safety';
   static const profile = '/profile';
   static const profileEditBasic = '/profile/edit-basic';
   static const profileContact = '/profile/contact';
@@ -69,6 +77,7 @@ abstract final class RoutePaths {
   static String jobApply(String id) => '/jobs/$id/apply';
   static String applicationDetail(String id) => '/applications/$id';
   static String conversation(String id) => '/inbox/$id';
+  static String company(String id) => '/companies/$id';
   static String applicationSuccess({
     String? id,
     String? title,

@@ -18,6 +18,8 @@ import '../../features/applications/presentation/screens/application_success_scr
 import '../../features/applications/presentation/screens/applications_screen.dart';
 import '../../features/applications/presentation/screens/apply_screen.dart';
 import '../../features/applications/presentation/screens/interviews_screen.dart';
+import '../../features/companies/presentation/screens/companies_screen.dart';
+import '../../features/companies/presentation/screens/company_profile_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/jobs/presentation/screens/job_detail_screen.dart';
 import '../../features/jobs/presentation/screens/search_screen.dart';
@@ -34,6 +36,8 @@ import '../../features/resume/presentation/screens/job_preferences_screen.dart';
 import '../../features/resume/presentation/screens/profile_screen.dart';
 import '../../features/resume/presentation/screens/resume_upload_screen.dart';
 import '../../features/resume/presentation/screens/skills_languages_screen.dart';
+import '../../features/reports/presentation/screens/my_reports_screen.dart';
+import '../../features/reports/presentation/screens/safety_guide_screen.dart';
 import '../../features/saved_jobs/presentation/screens/saved_jobs_screen.dart';
 import '../../features/shell/presentation/shell_screen.dart';
 import 'route_names.dart';
@@ -104,6 +108,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.notifications,
         name: RouteNames.notifications,
         builder: (context, state) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.companies,
+        name: RouteNames.companies,
+        builder: (context, state) => const CompaniesScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.companyProfilePattern,
+        name: RouteNames.companyProfile,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          return CompanyProfileScreen(companyId: id);
+        },
+      ),
+      GoRoute(
+        path: RoutePaths.reports,
+        name: RouteNames.reports,
+        builder: (context, state) => const MyReportsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.safety,
+        name: RouteNames.safety,
+        builder: (context, state) => const SafetyGuideScreen(),
       ),
       GoRoute(
         path: RoutePaths.profileEditBasic,

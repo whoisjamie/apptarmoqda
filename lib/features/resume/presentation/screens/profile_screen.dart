@@ -168,6 +168,20 @@ class _AuthenticatedProfileViewState
                   subtitle: 'TARMOQDA yangiliklari va eslatmalari',
                   onTap: () => context.push(RoutePaths.notifications),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                ResumeSectionCard(
+                  icon: Icons.shield_outlined,
+                  title: 'Xavfsizlik',
+                  subtitle: 'Ish qidirishda xavfsizlik qoidalari',
+                  onTap: () => context.push(RoutePaths.safety),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                ResumeSectionCard(
+                  icon: Icons.flag_outlined,
+                  title: 'Hisobotlarim',
+                  subtitle: 'Yuborilgan shikoyatlar holati',
+                  onTap: () => context.push(RoutePaths.reports),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 DangerButton(
                   label: 'Chiqish',
