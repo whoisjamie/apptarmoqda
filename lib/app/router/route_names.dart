@@ -8,6 +8,7 @@ abstract final class RouteNames {
   static const forgotPhone = 'forgotPhone';
   static const forgotOtp = 'forgotOtp';
   static const forgotReset = 'forgotReset';
+  static const jobDetail = 'jobDetail';
   static const home = 'home';
   static const search = 'search';
   static const saved = 'saved';
@@ -25,9 +26,12 @@ abstract final class RoutePaths {
   static const forgotPhone = '/auth/forgot-phone';
   static const forgotOtp = '/auth/forgot-otp';
   static const forgotReset = '/auth/forgot-reset';
+  static const jobDetailPattern = '/jobs/:id';
   static const home = '/home';
   static const search = '/search';
   static const saved = '/saved';
   static const inbox = '/inbox';
   static const profile = '/profile';
+
+  static String jobDetail(String id) => '/jobs/$id';
 }

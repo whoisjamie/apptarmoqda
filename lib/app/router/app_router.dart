@@ -13,7 +13,8 @@ import '../../features/auth/presentation/screens/phone_signup_screen.dart';
 import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
-import '../../features/jobs/presentation/job_search_screen.dart';
+import '../../features/jobs/presentation/screens/job_detail_screen.dart';
+import '../../features/jobs/presentation/screens/search_screen.dart';
 import '../../features/messaging/presentation/inbox_screen.dart';
 import '../../features/saved_jobs/presentation/saved_jobs_screen.dart';
 import '../../features/settings/presentation/profile_screen.dart';
@@ -28,6 +29,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.splash,
         name: RouteNames.splash,
         builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.jobDetailPattern,
+        name: RouteNames.jobDetail,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          return JobDetailScreen(jobId: id);
+        },
       ),
       GoRoute(
         path: RoutePaths.auth,
@@ -88,7 +97,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: RoutePaths.search,
                 name: RouteNames.search,
-                builder: (context, state) => const JobSearchScreen(),
+                builder: (context, state) => const SearchScreen(),
               ),
             ],
           ),

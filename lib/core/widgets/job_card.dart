@@ -16,6 +16,7 @@ class JobCard extends StatelessWidget {
     this.location = 'Toshkent',
     this.salary = '8 000 000–14 000 000 so‘m',
     this.workType = 'Hybrid',
+    this.jobType = 'To‘liq stavka',
     this.experience = '2+ yil',
     this.isVerified = true,
     this.isSaved = false,
@@ -29,6 +30,7 @@ class JobCard extends StatelessWidget {
   final String location;
   final String salary;
   final String workType;
+  final String jobType;
   final String experience;
   final bool isVerified;
   final bool isSaved;
@@ -98,6 +100,7 @@ class JobCard extends StatelessWidget {
             children: [
               LocationLabel(location: location),
               WorkTypeChip(label: workType),
+              WorkTypeChip(label: jobType, icon: Icons.schedule_rounded),
               WorkTypeChip(label: experience, icon: Icons.timeline_rounded),
             ],
           ),
