@@ -4,9 +4,17 @@ import '../../app/theme/app_spacing.dart';
 import 'primary_button.dart';
 
 class AppErrorView extends StatelessWidget {
-  const AppErrorView({required this.message, this.onRetry, super.key});
+  const AppErrorView({
+    required this.message,
+    this.title = 'Xatolik yuz berdi',
+    this.actionLabel = 'Qayta urinish',
+    this.onRetry,
+    super.key,
+  });
 
+  final String title;
   final String message;
+  final String actionLabel;
   final VoidCallback? onRetry;
 
   @override
@@ -26,6 +34,12 @@ class AppErrorView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
+              title,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
               message,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium,
@@ -33,7 +47,7 @@ class AppErrorView extends StatelessWidget {
             if (onRetry != null) ...[
               const SizedBox(height: AppSpacing.lg),
               PrimaryButton(
-                label: 'Try again',
+                label: actionLabel,
                 icon: Icons.refresh_rounded,
                 onPressed: onRetry,
               ),

@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+
+import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_radius.dart';
+import '../../app/theme/app_spacing.dart';
+
+class AppInfoBanner extends StatelessWidget {
+  const AppInfoBanner({
+    required this.title,
+    required this.message,
+    this.action,
+    super.key,
+  });
+
+  final String title;
+  final String message;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return _AppBanner(
+      title: title,
+      message: message,
+      icon: Icons.info_outline_rounded,
+      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+      foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
+      action: action,
+    );
+  }
+}
+
+class AppWarningBanner extends StatelessWidget {
+  const AppWarningBanner({
+    required this.title,
+    required this.message,
+    this.action,
+    super.key,
+  });
+
+  final String title;
+  final String message;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return _AppBanner(
+      title: title,
+      message: message,
+      icon: Icons.warning_amber_rounded,
+      backgroundColor: AppColors.warningContainer,
+      foregroundColor: AppColors.onWarningContainer,
+      action: action,
+    );
+  }
+}
+
+class _AppBanner extends StatelessWidget {
+  const _AppBanner({
+    required this.title,
+    required this.message,
+    required this.icon,
+    required this.backgroundColor,
+    required this.foregroundColor,
+    this.action,
+  });
+
+  final String title;
+  final String message;
+  final IconData icon;
+  final Color backgroundColor;
+  final Color foregroundColor;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: AppRadius.circular(AppRadius.lg),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: foregroundColor),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(color: foregroundColor),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  message,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: foregroundColor),
+                ),
+                if (action != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  action!,
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

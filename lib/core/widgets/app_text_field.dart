@@ -5,6 +5,8 @@ class AppTextField extends StatelessWidget {
     required this.label,
     this.controller,
     this.hintText,
+    this.prefixIcon,
+    this.suffixIcon,
     this.keyboardType,
     this.obscureText = false,
     this.textInputAction,
@@ -16,6 +18,8 @@ class AppTextField extends StatelessWidget {
   final String label;
   final TextEditingController? controller;
   final String? hintText;
+  final IconData? prefixIcon;
+  final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final bool obscureText;
   final TextInputAction? textInputAction;
@@ -31,7 +35,12 @@ class AppTextField extends StatelessWidget {
       textInputAction: textInputAction,
       validator: validator,
       onChanged: onChanged,
-      decoration: InputDecoration(labelText: label, hintText: hintText),
+      decoration: InputDecoration(
+        labelText: label,
+        hintText: hintText,
+        prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
+        suffixIcon: suffixIcon,
+      ),
     );
   }
 }

@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+
+import '../../app/theme/app_spacing.dart';
+
+class AppButtonContent extends StatelessWidget {
+  const AppButtonContent({
+    required this.label,
+    required this.isLoading,
+    this.icon,
+    this.progressColor,
+    super.key,
+  });
+
+  final String label;
+  final bool isLoading;
+  final IconData? icon;
+  final Color? progressColor;
+
+  @override
+  Widget build(BuildContext context) {
+    if (isLoading) {
+      return SizedBox.square(
+        dimension: 20,
+        child: CircularProgressIndicator(
+          strokeWidth: 2,
+          valueColor: AlwaysStoppedAnimation(
+            progressColor ?? Theme.of(context).colorScheme.onPrimary,
+          ),
+        ),
+      );
+    }
+
+    if (icon == null) {
+      return Text(label);
+    }
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 20),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(child: Text(label)),
+      ],
+    );
+  }
+}

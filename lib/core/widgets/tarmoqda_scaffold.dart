@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/theme/app_spacing.dart';
+
 class TarmoqdaScaffold extends StatelessWidget {
   const TarmoqdaScaffold({
     required this.body,
@@ -7,6 +9,11 @@ class TarmoqdaScaffold extends StatelessWidget {
     this.bottomNavigationBar,
     this.actions,
     this.showAppBar = true,
+    this.showBackButton,
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: AppSpacing.screenHorizontal,
+      vertical: AppSpacing.screenVertical,
+    ),
     super.key,
   });
 
@@ -15,14 +22,22 @@ class TarmoqdaScaffold extends StatelessWidget {
   final Widget? bottomNavigationBar;
   final List<Widget>? actions;
   final bool showAppBar;
+  final bool? showBackButton;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: showAppBar
-          ? AppBar(title: title == null ? null : Text(title!), actions: actions)
+          ? AppBar(
+              automaticallyImplyLeading: showBackButton ?? true,
+              title: title == null ? null : Text(title!),
+              actions: actions,
+            )
           : null,
-      body: SafeArea(child: body),
+      body: SafeArea(
+        child: padding == null ? body : Padding(padding: padding!, child: body),
+      ),
       bottomNavigationBar: bottomNavigationBar,
     );
   }

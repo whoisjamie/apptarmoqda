@@ -12,6 +12,7 @@ class ShellScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return TarmoqdaScaffold(
       showAppBar: false,
+      padding: EdgeInsets.zero,
       body: navigationShell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,

@@ -39,7 +39,7 @@ class SplashScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Candidate app foundation',
+                'O‘zbekistondagi ish imkoniyatlari',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],
