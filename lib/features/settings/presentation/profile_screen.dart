@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router/route_names.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../auth/presentation/controllers/auth_controller.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return TarmoqdaScaffold(
       title: 'Profil',
       showBackButton: false,
@@ -67,6 +71,17 @@ class ProfileScreen extends StatelessWidget {
             icon: Icons.language_rounded,
             title: 'Til',
             subtitle: 'O‘zbek tili',
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          DangerButton(
+            label: 'Chiqish',
+            icon: Icons.logout_rounded,
+            onPressed: () async {
+              await ref.read(authControllerProvider.notifier).signOut();
+              if (context.mounted) {
+                context.go(RoutePaths.auth);
+              }
+            },
           ),
         ],
       ),

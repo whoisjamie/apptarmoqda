@@ -3,7 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/app_error_view.dart';
-import '../../features/auth/presentation/auth_placeholder_screen.dart';
+import '../../features/auth/presentation/screens/auth_entry_screen.dart';
+import '../../features/auth/presentation/screens/create_account_screen.dart';
+import '../../features/auth/presentation/screens/forgot_otp_screen.dart';
+import '../../features/auth/presentation/screens/forgot_phone_screen.dart';
+import '../../features/auth/presentation/screens/forgot_reset_screen.dart';
+import '../../features/auth/presentation/screens/otp_verify_screen.dart';
+import '../../features/auth/presentation/screens/phone_signup_screen.dart';
+import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/jobs/presentation/job_search_screen.dart';
@@ -25,43 +32,42 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePaths.auth,
         name: RouteNames.auth,
-        builder: (context, state) => const AuthPlaceholderScreen.landing(),
+        builder: (context, state) => const AuthEntryScreen(),
       ),
       GoRoute(
         path: RoutePaths.authPhone,
         name: RouteNames.authPhone,
-        builder: (context, state) => const AuthPlaceholderScreen.phone(),
+        builder: (context, state) => const PhoneSignupScreen(),
       ),
       GoRoute(
         path: RoutePaths.authOtp,
         name: RouteNames.authOtp,
-        builder: (context, state) => const AuthPlaceholderScreen.otp(),
+        builder: (context, state) => const OtpVerifyScreen(),
       ),
       GoRoute(
         path: RoutePaths.createAccount,
         name: RouteNames.createAccount,
-        builder: (context, state) =>
-            const AuthPlaceholderScreen.createAccount(),
+        builder: (context, state) => const CreateAccountScreen(),
       ),
       GoRoute(
         path: RoutePaths.signIn,
         name: RouteNames.signIn,
-        builder: (context, state) => const AuthPlaceholderScreen.signIn(),
+        builder: (context, state) => const SignInScreen(),
       ),
       GoRoute(
         path: RoutePaths.forgotPhone,
         name: RouteNames.forgotPhone,
-        builder: (context, state) => const AuthPlaceholderScreen.forgotPhone(),
+        builder: (context, state) => const ForgotPhoneScreen(),
       ),
       GoRoute(
         path: RoutePaths.forgotOtp,
         name: RouteNames.forgotOtp,
-        builder: (context, state) => const AuthPlaceholderScreen.forgotOtp(),
+        builder: (context, state) => const ForgotOtpScreen(),
       ),
       GoRoute(
         path: RoutePaths.forgotReset,
         name: RouteNames.forgotReset,
-        builder: (context, state) => const AuthPlaceholderScreen.forgotReset(),
+        builder: (context, state) => const ForgotResetScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

@@ -114,6 +114,17 @@ final class ApiClient {
       );
     }
 
+    if (!responseData.containsKey('ok')) {
+      if (decoder != null) {
+        return decoder(responseData);
+      }
+
+      throw const ApiException(
+        code: 'invalid_response',
+        message: 'The server returned an invalid response.',
+      );
+    }
+
     final response = ApiResponse<T>.fromJson(
       responseData,
       decoder ?? (json) => json as T,
