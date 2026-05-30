@@ -45,6 +45,7 @@ class JobCard extends StatelessWidget {
 
     return AppCard(
       onTap: onTap,
+      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -52,8 +53,8 @@ class JobCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 52,
-                height: 52,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   color: colorScheme.primaryContainer,
                   borderRadius: AppRadius.circular(AppRadius.lg),
@@ -97,9 +98,9 @@ class JobCard extends StatelessWidget {
               SaveJobButton(isSaved: isSaved, onTap: onSaveTap),
             ],
           ),
-          const SizedBox(height: AppSpacing.lg),
-          SalaryLabel(salary: salary),
           const SizedBox(height: AppSpacing.md),
+          SalaryLabel(salary: salary),
+          const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,

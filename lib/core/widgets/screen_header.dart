@@ -26,7 +26,9 @@ class ScreenHeader extends StatelessWidget {
             children: [
               Text(
                 context.tr(title),
-                style: Theme.of(context).textTheme.headlineSmall,
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineSmall?.copyWith(height: 1.15),
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: AppSpacing.xs),

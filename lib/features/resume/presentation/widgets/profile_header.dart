@@ -27,24 +27,51 @@ class ProfileHeader extends StatelessWidget {
     return AppCard(
       child: Row(
         children: [
-          InkWell(
-            onTap: isUploadingAvatar ? null : onAvatarTap,
-            borderRadius: BorderRadius.circular(36),
-            child: CircleAvatar(
-              radius: 34,
-              backgroundColor: colorScheme.primaryContainer,
-              child: isUploadingAvatar
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(
-                      resume.basics.fullName.characters.first,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(color: colorScheme.onPrimaryContainer),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              InkWell(
+                onTap: isUploadingAvatar ? null : onAvatarTap,
+                borderRadius: BorderRadius.circular(36),
+                child: CircleAvatar(
+                  radius: 34,
+                  backgroundColor: colorScheme.primaryContainer,
+                  child: isUploadingAvatar
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(
+                          resume.basics.fullName.characters.first,
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(color: colorScheme.onPrimaryContainer),
+                        ),
+                ),
+              ),
+              if (onAvatarTap != null)
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: colorScheme.surfaceContainerLowest,
+                        width: 2,
+                      ),
                     ),
-            ),
+                    child: Icon(
+                      Icons.photo_camera_outlined,
+                      size: 14,
+                      color: colorScheme.onPrimary,
+                    ),
+                  ),
+                ),
+            ],
           ),
           const SizedBox(width: AppSpacing.md),
           Expanded(

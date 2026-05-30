@@ -7,10 +7,31 @@ import 'app_text_styles.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.light,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: AppColors.primary,
+          primaryContainer: AppColors.primaryContainer,
+          onPrimaryContainer: AppColors.onPrimaryContainer,
+          secondary: AppColors.secondary,
+          secondaryContainer: AppColors.secondaryContainer,
+          onSecondaryContainer: AppColors.onSecondaryContainer,
+          tertiary: AppColors.tertiary,
+          tertiaryContainer: AppColors.tertiaryContainer,
+          onTertiaryContainer: AppColors.onTertiaryContainer,
+          surface: AppColors.surface,
+          surfaceContainerLowest: AppColors.surfaceContainerLowest,
+          surfaceContainerLow: AppColors.surfaceContainerLow,
+          surfaceContainer: AppColors.surfaceContainer,
+          surfaceContainerHigh: AppColors.surfaceContainerHigh,
+          surfaceContainerHighest: AppColors.surfaceContainerHighest,
+          onSurface: AppColors.onSurface,
+          onSurfaceVariant: AppColors.onSurfaceVariant,
+          outline: AppColors.outline,
+          outlineVariant: AppColors.outlineVariant,
+        );
 
     final roundedShape = RoundedRectangleBorder(
       borderRadius: AppRadius.circular(AppRadius.card),
@@ -32,12 +53,12 @@ abstract final class AppTheme {
         iconTheme: IconThemeData(color: colorScheme.onSurface),
       ),
       cardTheme: CardThemeData(
-        elevation: 1,
+        elevation: 0,
         color: colorScheme.surfaceContainerLowest,
         shape: roundedShape,
         margin: EdgeInsets.zero,
         surfaceTintColor: colorScheme.surfaceTint,
-        shadowColor: colorScheme.shadow.withValues(alpha: 0.10),
+        shadowColor: colorScheme.shadow.withValues(alpha: 0.12),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -72,31 +93,31 @@ abstract final class AppTheme {
         hintStyle: textTheme.bodyMedium,
         errorMaxLines: 2,
         border: OutlineInputBorder(
-          borderRadius: AppRadius.circular(AppRadius.lg),
+          borderRadius: AppRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: colorScheme.outlineVariant),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: AppRadius.circular(AppRadius.lg),
+          borderRadius: AppRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: colorScheme.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: AppRadius.circular(AppRadius.lg),
+          borderRadius: AppRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.circular(AppRadius.lg),
+          borderRadius: AppRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: colorScheme.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: AppRadius.circular(AppRadius.lg),
+          borderRadius: AppRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: colorScheme.error, width: 1.5),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: colorScheme.surface,
-        indicatorColor: colorScheme.primaryContainer,
-        height: 76,
-        elevation: 2,
+        backgroundColor: colorScheme.surfaceContainer,
+        indicatorColor: colorScheme.secondaryContainer,
+        height: 78,
+        elevation: 0,
         labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
@@ -117,6 +138,7 @@ abstract final class AppTheme {
         secondaryLabelStyle: textTheme.labelMedium?.copyWith(
           color: colorScheme.onSecondaryContainer,
         ),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colorScheme.surface,
@@ -129,7 +151,7 @@ abstract final class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: colorScheme.surfaceContainerHigh,
         surfaceTintColor: colorScheme.surfaceTint,
         shape: roundedShape,
         titleTextStyle: textTheme.titleLarge,
@@ -144,6 +166,16 @@ abstract final class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.circular(AppRadius.md),
         ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(minimumSize: const Size.square(40)),
+      ),
+      listTileTheme: const ListTileThemeData(
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xs,
+        ),
+        minTileHeight: 56,
       ),
     );
   }

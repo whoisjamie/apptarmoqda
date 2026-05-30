@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 
 class MessageInputBar extends StatefulWidget {
@@ -49,14 +50,15 @@ class _MessageInputBarState extends State<MessageInputBar> {
                 maxLines: 4,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _send(),
-                decoration: const InputDecoration(
-                  hintText: 'Xabar yozing',
-                  prefixIcon: Icon(Icons.chat_bubble_outline_rounded),
+                decoration: InputDecoration(
+                  hintText: context.tr('Xabar yozing'),
+                  prefixIcon: const Icon(Icons.chat_bubble_outline_rounded),
                 ),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
             IconButton.filled(
+              tooltip: context.tr('Yuborish'),
               onPressed: widget.isSending ? null : _send,
               icon: widget.isSending
                   ? const SizedBox.square(

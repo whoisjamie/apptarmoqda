@@ -28,6 +28,23 @@ class AppSearchField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: context.tr(hintText),
         prefixIcon: const Icon(Icons.search_rounded),
+        filled: true,
+        fillColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(999)),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(999)),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(999)),
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.primary,
+            width: 1.5,
+          ),
+        ),
         suffixIcon: onFilterTap == null
             ? null
             : IconButton(

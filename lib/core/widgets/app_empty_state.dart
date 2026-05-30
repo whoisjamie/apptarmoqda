@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 import 'secondary_button.dart';
+import 'app_state_icon.dart';
 
 class AppEmptyState extends StatelessWidget {
   const AppEmptyState({
@@ -30,7 +31,11 @@ class AppEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: colorScheme.primary),
+            AppStateIcon(
+              icon: icon,
+              foregroundColor: colorScheme.onSurfaceVariant,
+              backgroundColor: colorScheme.surfaceContainerHigh,
+            ),
             const SizedBox(height: AppSpacing.md),
             Text(
               context.tr(title),

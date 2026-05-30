@@ -24,13 +24,11 @@ class AppCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Card(
-      color: backgroundColor,
+      color: backgroundColor ?? colorScheme.surfaceContainerLowest,
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.circular(AppRadius.card),
-        side: BorderSide(
-          color:
-              borderColor ?? colorScheme.outlineVariant.withValues(alpha: 0.7),
-        ),
+        side: BorderSide(color: borderColor ?? colorScheme.outlineVariant),
       ),
       child: InkWell(
         borderRadius: AppRadius.circular(AppRadius.card),

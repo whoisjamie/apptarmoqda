@@ -29,7 +29,19 @@ class DashboardStatCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: colorScheme.primary),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                icon,
+                size: 20,
+                color: colorScheme.onPrimaryContainer,
+              ),
+            ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               value.toString(),

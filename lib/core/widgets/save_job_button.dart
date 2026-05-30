@@ -10,13 +10,16 @@ class SaveJobButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton.filledTonal(
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return IconButton(
       tooltip: context.tr(
         isSaved ? 'Saqlanganlardan olib tashlash' : 'Ishni saqlash',
       ),
       onPressed: onTap,
       icon: Icon(
         isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+        color: isSaved ? colorScheme.primary : colorScheme.onSurfaceVariant,
       ),
     );
   }

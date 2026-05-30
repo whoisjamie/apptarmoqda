@@ -24,7 +24,9 @@ class NotificationCard extends StatelessWidget {
 
     return AppCard(
       onTap: onTap,
-      backgroundColor: unread ? colorScheme.primaryContainer : null,
+      backgroundColor: unread
+          ? colorScheme.primaryContainer.withValues(alpha: 0.7)
+          : null,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

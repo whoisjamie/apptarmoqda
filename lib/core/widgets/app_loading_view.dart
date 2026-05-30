@@ -16,7 +16,13 @@ class AppLoadingView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(),
+            SizedBox.square(
+              dimension: 36,
+              child: CircularProgressIndicator(
+                strokeWidth: 3,
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+              ),
+            ),
             const SizedBox(height: AppSpacing.md),
             Text(
               context.tr(message),

@@ -27,7 +27,7 @@ class AppBottomSheetContainer extends StatelessWidget {
           children: [
             Center(
               child: Container(
-                width: 42,
+                width: 32,
                 height: 4,
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.outlineVariant,

@@ -15,7 +15,9 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             context.tr(title),
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
           ),
         ),
         ?action,

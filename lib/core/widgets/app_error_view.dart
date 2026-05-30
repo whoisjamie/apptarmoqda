@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 import 'primary_button.dart';
+import 'app_state_icon.dart';
 
 class AppErrorView extends StatelessWidget {
   const AppErrorView({
@@ -28,10 +29,10 @@ class AppErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.error_outline_rounded,
-              color: colorScheme.error,
-              size: 40,
+            AppStateIcon(
+              icon: Icons.error_outline_rounded,
+              foregroundColor: colorScheme.onErrorContainer,
+              backgroundColor: colorScheme.errorContainer,
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -51,6 +52,7 @@ class AppErrorView extends StatelessWidget {
                 label: actionLabel,
                 icon: Icons.refresh_rounded,
                 onPressed: onRetry,
+                fullWidth: false,
               ),
             ],
           ],

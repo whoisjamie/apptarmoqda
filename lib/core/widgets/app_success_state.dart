@@ -4,6 +4,7 @@ import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import 'primary_button.dart';
+import 'app_state_icon.dart';
 
 class AppSuccessState extends StatelessWidget {
   const AppSuccessState({
@@ -27,10 +28,10 @@ class AppSuccessState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.check_circle_outline_rounded,
-              size: 52,
-              color: AppColors.success,
+            const AppStateIcon(
+              icon: Icons.check_circle_outline_rounded,
+              foregroundColor: AppColors.onSuccessContainer,
+              backgroundColor: AppColors.successContainer,
             ),
             const SizedBox(height: AppSpacing.md),
             Text(

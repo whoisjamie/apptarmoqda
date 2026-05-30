@@ -9,6 +9,7 @@ class TarmoqdaScaffold extends StatelessWidget {
     this.title,
     this.bottomNavigationBar,
     this.actions,
+    this.backgroundColor,
     this.localizeTitle = true,
     this.showAppBar = true,
     this.showBackButton,
@@ -23,6 +24,7 @@ class TarmoqdaScaffold extends StatelessWidget {
   final Widget body;
   final Widget? bottomNavigationBar;
   final List<Widget>? actions;
+  final Color? backgroundColor;
   final bool localizeTitle;
   final bool showAppBar;
   final bool? showBackButton;
@@ -31,6 +33,7 @@ class TarmoqdaScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: backgroundColor,
       appBar: showAppBar
           ? AppBar(
               automaticallyImplyLeading: showBackButton ?? true,

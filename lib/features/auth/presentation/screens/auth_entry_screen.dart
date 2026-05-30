@@ -18,17 +18,20 @@ class AuthEntryScreen extends StatelessWidget {
       body: ListView(
         children: [
           const SizedBox(height: AppSpacing.xxl),
-          Container(
-            width: 84,
-            height: 84,
-            decoration: BoxDecoration(
-              color: colorScheme.primary,
-              borderRadius: AppRadius.circular(AppRadius.xl),
-            ),
-            child: Icon(
-              Icons.work_outline_rounded,
-              color: colorScheme.onPrimary,
-              size: 42,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: colorScheme.primaryContainer,
+                borderRadius: AppRadius.circular(AppRadius.lg),
+              ),
+              child: Icon(
+                Icons.hub_rounded,
+                color: colorScheme.primary,
+                size: 36,
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.xl),

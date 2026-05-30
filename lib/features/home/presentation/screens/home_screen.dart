@@ -63,6 +63,13 @@ class _AuthenticatedHomeViewState
     return TarmoqdaScaffold(
       title: 'Bosh sahifa',
       showBackButton: false,
+      actions: [
+        IconButton(
+          tooltip: context.tr('Bildirishnomalar'),
+          onPressed: () => context.push(RoutePaths.notifications),
+          icon: const Icon(Icons.notifications_none_rounded),
+        ),
+      ],
       body: Builder(
         builder: (context) {
           if (state.isLoading && dashboard == null) {
@@ -101,6 +108,7 @@ class _AuthenticatedHomeViewState
                         label: 'Saqlanganlar',
                         value: dashboard.stats.savedJobs,
                         icon: Icons.bookmark_outline_rounded,
+                        onTap: () => context.go(RoutePaths.saved),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       DashboardStatCard(
