@@ -21,7 +21,7 @@ class ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final headline = resume.basics.headline.isEmpty
-        ? 'Headline qo‘shilmagan'
+        ? context.tr('Headline qo‘shilmagan')
         : resume.basics.headline;
 
     return AppCard(
@@ -56,13 +56,10 @@ class ProfileHeader extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(
-                  context.tr(headline),
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
+                Text(headline, style: Theme.of(context).textTheme.bodyMedium),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  context.tr(_metaLine),
+                  _metaLine(context),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -73,7 +70,7 @@ class ProfileHeader extends StatelessWidget {
     );
   }
 
-  String get _metaLine {
+  String _metaLine(BuildContext context) {
     final parts = [
       resume.basics.region,
       resume.basics.address,
@@ -82,7 +79,7 @@ class ProfileHeader extends StatelessWidget {
       resume.email,
     ].where((item) => item.trim().isNotEmpty).toList();
     return parts.isEmpty
-        ? 'Aloqa ma’lumotlari qo‘shilmagan'
+        ? context.tr('Aloqa ma’lumotlari qo‘shilmagan')
         : parts.join(' · ');
   }
 }

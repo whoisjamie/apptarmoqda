@@ -114,7 +114,11 @@ class _ApplicationDetailBody extends StatelessWidget {
         ApplicationTimeline(currentStage: application.stage),
         if (detail.notes.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
-          AppInfoBanner(title: 'Izohlar', message: detail.notes),
+          AppInfoBanner(
+            title: 'Izohlar',
+            message: detail.notes,
+            localizeMessage: false,
+          ),
         ],
         if (detail.answers.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),

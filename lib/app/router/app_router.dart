@@ -13,6 +13,7 @@ import '../../features/auth/presentation/screens/phone_signup_screen.dart';
 import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/auth/presentation/splash_screen.dart';
 import '../../features/auth/presentation/controllers/auth_controller.dart';
+import '../../features/auth/presentation/controllers/auth_state.dart';
 import '../../features/applications/presentation/screens/application_detail_screen.dart';
 import '../../features/applications/presentation/screens/application_success_screen.dart';
 import '../../features/applications/presentation/screens/applications_screen.dart';
@@ -46,7 +47,7 @@ import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/shell/presentation/shell_screen.dart';
 import 'route_names.dart';
 
-final appRouterProvider = Provider<GoRouter>((ref) {
+final appRouterProvider = Provider<GoRouter>((_) {
   return GoRouter(
     initialLocation: RoutePaths.splash,
     routes: [
@@ -68,7 +69,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.jobApply,
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? '';
-          return _authRoute(ref, ApplyScreen(postId: id));
+          return _authRoute(ApplyScreen(postId: id));
         },
       ),
       GoRoute(
@@ -92,7 +93,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.applicationDetail,
         builder: (context, state) {
           final id = state.pathParameters['id'] ?? '';
-          return _authRoute(ref, ApplicationDetailScreen(applicationId: id));
+          return _authRoute(ApplicationDetailScreen(applicationId: id));
         },
       ),
       GoRoute(
@@ -160,21 +161,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.profileEditBasic,
         name: RouteNames.profileEditBasic,
         builder: (context, state) {
-          return _resumeRoute(ref, const EditBasicInfoScreen());
+          return _resumeRoute(const EditBasicInfoScreen());
         },
       ),
       GoRoute(
         path: RoutePaths.profileContact,
         name: RouteNames.profileContact,
         builder: (context, state) {
-          return _resumeRoute(ref, const EditContactScreen());
+          return _resumeRoute(const EditContactScreen());
         },
       ),
       GoRoute(
         path: RoutePaths.profileExperience,
         name: RouteNames.profileExperience,
         builder: (context, state) {
-          return _resumeRoute(ref, const ExperienceListScreen());
+          return _resumeRoute(const ExperienceListScreen());
         },
       ),
       GoRoute(
@@ -182,14 +183,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.profileExperienceEdit,
         builder: (context, state) {
           final index = int.tryParse(state.uri.queryParameters['index'] ?? '');
-          return _resumeRoute(ref, EditExperienceScreen(index: index));
+          return _resumeRoute(EditExperienceScreen(index: index));
         },
       ),
       GoRoute(
         path: RoutePaths.profileEducation,
         name: RouteNames.profileEducation,
         builder: (context, state) {
-          return _resumeRoute(ref, const EducationListScreen());
+          return _resumeRoute(const EducationListScreen());
         },
       ),
       GoRoute(
@@ -197,28 +198,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.profileEducationEdit,
         builder: (context, state) {
           final index = int.tryParse(state.uri.queryParameters['index'] ?? '');
-          return _resumeRoute(ref, EditEducationScreen(index: index));
+          return _resumeRoute(EditEducationScreen(index: index));
         },
       ),
       GoRoute(
         path: RoutePaths.profileSkills,
         name: RouteNames.profileSkills,
         builder: (context, state) {
-          return _resumeRoute(ref, const SkillsLanguagesScreen());
+          return _resumeRoute(const SkillsLanguagesScreen());
         },
       ),
       GoRoute(
         path: RoutePaths.profileJobPreferences,
         name: RouteNames.profileJobPreferences,
         builder: (context, state) {
-          return _resumeRoute(ref, const JobPreferencesScreen());
+          return _resumeRoute(const JobPreferencesScreen());
         },
       ),
       GoRoute(
         path: RoutePaths.resumeUpload,
         name: RouteNames.resumeUpload,
         builder: (context, state) {
-          return _resumeRoute(ref, const ResumeUploadScreen());
+          return _resumeRoute(const ResumeUploadScreen());
         },
       ),
       GoRoute(
@@ -322,14 +323,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-Widget _resumeRoute(Ref ref, Widget child) {
-  return _authRoute(ref, child);
+Widget _resumeRoute(Widget child) {
+  return _authRoute(child);
 }
 
-Widget _authRoute(Ref ref, Widget child) {
-  final authState = ref.read(authControllerProvider);
-  if (!authState.isAuthenticated) {
-    return const ProfileScreen();
+Widget _authRoute(Widget child) {
+  return _AuthRoute(child: child);
+}
+
+class _AuthRoute extends ConsumerWidget {
+  const _AuthRoute({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authControllerProvider);
+    if (authState.status == AuthStatus.unknown) {
+      return const SplashScreen();
+    }
+    if (!authState.isAuthenticated) {
+      return const AuthEntryScreen();
+    }
+    return child;
   }
-  return child;
 }

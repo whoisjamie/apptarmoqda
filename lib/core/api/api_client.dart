@@ -79,7 +79,13 @@ final class ApiClient {
       fieldName: await MultipartFile.fromFile(filePath, filename: fileName),
     });
 
-    return _request<T>(path, method: 'POST', data: formData, decoder: decoder);
+    return _request<T>(
+      path,
+      method: 'POST',
+      data: formData,
+      contentType: Headers.multipartFormDataContentType,
+      decoder: decoder,
+    );
   }
 
   Future<T?> _request<T>(
@@ -87,6 +93,7 @@ final class ApiClient {
     required String method,
     Object? data,
     Map<String, dynamic>? queryParameters,
+    String? contentType,
     T Function(Object? json)? decoder,
   }) async {
     try {
@@ -94,7 +101,7 @@ final class ApiClient {
         path,
         data: data,
         queryParameters: queryParameters,
-        options: Options(method: method),
+        options: Options(method: method, contentType: contentType),
       );
 
       return _parseEnvelope<T>(response.data, decoder);

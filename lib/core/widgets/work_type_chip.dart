@@ -16,7 +16,7 @@ class WorkTypeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Chip(
       avatar: Icon(icon, size: 16),
-      label: Text(context.tr(label)),
+      label: Text(context.trKnown(label)),
       visualDensity: VisualDensity.compact,
     );
   }

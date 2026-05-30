@@ -44,7 +44,7 @@ class StatusBadge extends StatelessWidget {
             const SizedBox(width: AppSpacing.xs),
           ],
           Text(
-            context.tr(label),
+            context.trKnown(label),
             style: Theme.of(
               context,
             ).textTheme.labelMedium?.copyWith(color: effectiveForeground),

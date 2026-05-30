@@ -67,8 +67,8 @@ final class ResumeExperienceDto {
       'title': title,
       'company': company,
       'location': location,
-      'start': start,
-      'end': end,
+      if (start != null) 'start': start,
+      if (!current && end != null) 'end': end,
       'current': current,
       'desc': desc,
     };

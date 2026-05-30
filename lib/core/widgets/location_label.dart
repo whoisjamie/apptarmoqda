@@ -21,7 +21,7 @@ class LocationLabel extends StatelessWidget {
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
-            context.tr(location),
+            context.trKnown(location),
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.bodySmall,
           ),

@@ -83,6 +83,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
 
     return TarmoqdaScaffold(
       title: conversation?.title ?? 'Suhbat',
+      localizeTitle: conversation == null,
       actions: [
         IconButton(
           tooltip: context.tr('Arxivlash'),
@@ -136,6 +137,7 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
                   AppInfoBanner(
                     title: 'Vakansiya',
                     message: conversation!.jobTitle,
+                    localizeMessage: false,
                   ),
                   const SizedBox(height: AppSpacing.md),
                 ],

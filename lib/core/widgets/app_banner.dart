@@ -9,12 +9,14 @@ class AppInfoBanner extends StatelessWidget {
   const AppInfoBanner({
     required this.title,
     required this.message,
+    this.localizeMessage = true,
     this.action,
     super.key,
   });
 
   final String title;
   final String message;
+  final bool localizeMessage;
   final Widget? action;
 
   @override
@@ -22,6 +24,7 @@ class AppInfoBanner extends StatelessWidget {
     return _AppBanner(
       title: title,
       message: message,
+      localizeMessage: localizeMessage,
       icon: Icons.info_outline_rounded,
       backgroundColor: Theme.of(context).colorScheme.primaryContainer,
       foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
@@ -34,12 +37,14 @@ class AppWarningBanner extends StatelessWidget {
   const AppWarningBanner({
     required this.title,
     required this.message,
+    this.localizeMessage = true,
     this.action,
     super.key,
   });
 
   final String title;
   final String message;
+  final bool localizeMessage;
   final Widget? action;
 
   @override
@@ -47,6 +52,7 @@ class AppWarningBanner extends StatelessWidget {
     return _AppBanner(
       title: title,
       message: message,
+      localizeMessage: localizeMessage,
       icon: Icons.warning_amber_rounded,
       backgroundColor: AppColors.warningContainer,
       foregroundColor: AppColors.onWarningContainer,
@@ -62,6 +68,7 @@ class _AppBanner extends StatelessWidget {
     required this.icon,
     required this.backgroundColor,
     required this.foregroundColor,
+    required this.localizeMessage,
     this.action,
   });
 
@@ -70,6 +77,7 @@ class _AppBanner extends StatelessWidget {
   final IconData icon;
   final Color backgroundColor;
   final Color foregroundColor;
+  final bool localizeMessage;
   final Widget? action;
 
   @override
@@ -97,7 +105,7 @@ class _AppBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  context.tr(message),
+                  localizeMessage ? context.tr(message) : message,
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: foregroundColor),

@@ -19,7 +19,7 @@ class SalaryLabel extends StatelessWidget {
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
-            context.tr(salary),
+            context.trKnown(salary),
             overflow: TextOverflow.ellipsis,
             style:
                 (compact

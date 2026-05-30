@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/localization/app_localizations.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../core/widgets/tarmoqda_scaffold.dart';
@@ -39,7 +40,7 @@ class SplashScreen extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'O‘zbekistondagi ish imkoniyatlari',
+                context.tr('O‘zbekistondagi ish imkoniyatlari'),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],

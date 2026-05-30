@@ -21,14 +21,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(settingsControllerProvider.notifier).load();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     final state = ref.watch(settingsControllerProvider);
     final authState = ref.watch(authControllerProvider);

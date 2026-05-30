@@ -32,7 +32,7 @@ class JobDetailHeader extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  job.title,
+                  context.trKnown(job.title),
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ),
@@ -60,7 +60,7 @@ class JobDetailHeader extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                job.company.name,
+                context.trKnown(job.company.name),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               if (job.company.isVerified) const VerifiedBadge(),

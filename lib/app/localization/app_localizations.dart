@@ -34,6 +34,17 @@ final class AppLocalizations {
     return _isUzbekCyrillic ? _toCyrillic(source) : source;
   }
 
+  String textKnown(String source) {
+    if (_isUzbekLatin) return source;
+    final translation = _translations[source];
+    if (translation != null) {
+      final localized = translation[_localeKey];
+      if (localized != null) return localized;
+      if (_isUzbekCyrillic) return _toCyrillic(source);
+    }
+    return _translateDynamic(source) ?? source;
+  }
+
   bool get _isUzbekLatin =>
       locale.languageCode == 'uz' && locale.scriptCode != 'Cyrl';
   bool get _isUzbekCyrillic =>
@@ -211,6 +222,8 @@ final class AppLocalizations {
 
 extension AppLocalizationBuildContext on BuildContext {
   String tr(String source) => AppLocalizations.of(this).text(source);
+
+  String trKnown(String source) => AppLocalizations.of(this).textKnown(source);
 }
 
 final class _AppLocalizationsDelegate
@@ -258,6 +271,10 @@ const _translations = <String, Map<String, String>>{
   'Chiqish': {'en': 'Sign out', 'ru': 'Выйти'},
   'Tizimdan chiqish': {'en': 'Sign out', 'ru': 'Выйти'},
   'Ish qidirish': {'en': 'Search jobs', 'ru': 'Поиск работы'},
+  'O‘zbekistondagi ish imkoniyatlari': {
+    'en': 'Job opportunities in Uzbekistan',
+    'ru': 'Возможности работы в Узбекистане',
+  },
   'Bekor qilish': {'en': 'Cancel', 'ru': 'Отмена'},
   'Saqlash': {'en': 'Save', 'ru': 'Сохранить'},
   'O‘chirish': {'en': 'Delete', 'ru': 'Удалить'},
@@ -769,6 +786,15 @@ const _translations = <String, Map<String, String>>{
   'Spam': {'en': 'Spam', 'ru': 'Спам'},
   'Noma’lum kompaniya': {'en': 'Unknown company', 'ru': 'Неизвестная компания'},
   'Nomsiz vakansiya': {'en': 'Untitled job', 'ru': 'Вакансия без названия'},
+  'Hali xabar yo‘q': {'en': 'No messages yet', 'ru': 'Сообщений пока нет'},
+  'Soha ko‘rsatilmagan': {
+    'en': 'Industry not provided',
+    'ru': 'Сфера не указана',
+  },
+  'Hajm ko‘rsatilmagan': {
+    'en': 'Company size not provided',
+    'ru': 'Размер компании не указан',
+  },
   'Maosh ko‘rsatilmagan': {
     'en': 'Salary not provided',
     'ru': 'Зарплата не указана',
@@ -790,6 +816,7 @@ const _translations = <String, Map<String, String>>{
   'Yarim stavka': {'en': 'Part-time', 'ru': 'Частичная занятость'},
   'Shartnoma': {'en': 'Contract', 'ru': 'Контракт'},
   'Stajirovka': {'en': 'Internship', 'ru': 'Стажировка'},
+  'Amaliyot': {'en': 'Internship', 'ru': 'Стажировка'},
   'Ofisda': {'en': 'On-site', 'ru': 'В офисе'},
   'Masofadan': {'en': 'Remote', 'ru': 'Удалённо'},
   'Gibrid': {'en': 'Hybrid', 'ru': 'Гибрид'},

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/conversation.dart';
@@ -72,7 +73,7 @@ class ConversationListItem extends StatelessWidget {
                     Expanded(
                       child: Text(
                         conversation.lastMessagePreview.isEmpty
-                            ? 'Hali xabar yo‘q'
+                            ? context.tr('Hali xabar yo‘q')
                             : conversation.lastMessagePreview,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,

@@ -74,7 +74,7 @@ final class ResumeBasicsDto {
       'headline': headline,
       'field': field,
       'region': region,
-      'birthday': birthday,
+      if (birthday != null) 'birthday': birthday,
       'address': address,
       'bio': bio,
       'objective': objective,

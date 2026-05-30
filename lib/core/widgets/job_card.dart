@@ -41,6 +41,7 @@ class JobCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final displayCompanyName = context.trKnown(companyName);
 
     return AppCard(
       onTap: onTap,
@@ -59,7 +60,9 @@ class JobCard extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    companyName.characters.first,
+                    displayCompanyName.isEmpty
+                        ? '?'
+                        : displayCompanyName.characters.first,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: colorScheme.onPrimaryContainer,
                     ),
@@ -72,7 +75,7 @@ class JobCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.tr(title),
+                      context.trKnown(title),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -82,7 +85,7 @@ class JobCard extends StatelessWidget {
                       runSpacing: AppSpacing.xs,
                       children: [
                         Text(
-                          context.tr(companyName),
+                          displayCompanyName,
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         if (isVerified) const VerifiedBadge(),

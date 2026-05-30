@@ -137,7 +137,7 @@ final class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> signOut() {
-    return _secureStorage.clearSession();
+    return _secureStorage.clearTokens();
   }
 
   Future<AuthSession?> _saveTokensIfPresent(AuthTokensDto? tokens) async {

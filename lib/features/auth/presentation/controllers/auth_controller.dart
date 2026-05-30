@@ -76,19 +76,31 @@ final class AuthController extends StateNotifier<AuthState> {
   final SignOutUseCase _signOutUseCase;
 
   Future<void> restoreSession() async {
-    final session = await _repository.restoreSession();
-    if (session == null) {
+    try {
+      final session = await _repository.restoreSession();
+      if (session == null) {
+        state = state.copyWith(
+          status: AuthStatus.unauthenticated,
+          isAuthenticated: false,
+        );
+        return;
+      }
+
+      state = state.copyWith(
+        status: AuthStatus.authenticated,
+        isAuthenticated: true,
+      );
+    } catch (_) {
+      try {
+        await _repository.signOut();
+      } catch (_) {
+        // Fall back to an unauthenticated in-memory state if storage is unavailable.
+      }
       state = state.copyWith(
         status: AuthStatus.unauthenticated,
         isAuthenticated: false,
       );
-      return;
     }
-
-    state = state.copyWith(
-      status: AuthStatus.authenticated,
-      isAuthenticated: true,
-    );
   }
 
   void setPhone(String value) {

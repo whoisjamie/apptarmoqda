@@ -9,6 +9,7 @@ class TarmoqdaScaffold extends StatelessWidget {
     this.title,
     this.bottomNavigationBar,
     this.actions,
+    this.localizeTitle = true,
     this.showAppBar = true,
     this.showBackButton,
     this.padding = const EdgeInsets.symmetric(
@@ -22,6 +23,7 @@ class TarmoqdaScaffold extends StatelessWidget {
   final Widget body;
   final Widget? bottomNavigationBar;
   final List<Widget>? actions;
+  final bool localizeTitle;
   final bool showAppBar;
   final bool? showBackButton;
   final EdgeInsetsGeometry? padding;
@@ -32,7 +34,9 @@ class TarmoqdaScaffold extends StatelessWidget {
       appBar: showAppBar
           ? AppBar(
               automaticallyImplyLeading: showBackButton ?? true,
-              title: title == null ? null : Text(context.tr(title!)),
+              title: title == null
+                  ? null
+                  : Text(localizeTitle ? context.tr(title!) : title!),
               actions: actions,
             )
           : null,

@@ -67,8 +67,8 @@ final class ResumeEducationDto {
       'school': school,
       'degree': degree,
       'field': field,
-      'start': start,
-      'end': end,
+      if (start != null) 'start': start,
+      if (end != null) 'end': end,
       'grade': grade,
       'desc': desc,
     };

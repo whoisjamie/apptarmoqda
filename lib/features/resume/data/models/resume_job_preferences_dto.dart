@@ -56,8 +56,8 @@ final class ResumeJobPreferencesDto {
       'jobtype': jobtype,
       'field': field,
       'location': location,
-      'min': min,
-      'max': max,
+      if (min != null) 'min': min,
+      if (max != null) 'max': max,
       'remote': remote,
     };
   }

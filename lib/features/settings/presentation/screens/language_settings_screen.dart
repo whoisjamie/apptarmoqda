@@ -19,14 +19,6 @@ class LanguageSettingsScreen extends ConsumerStatefulWidget {
 class _LanguageSettingsScreenState
     extends ConsumerState<LanguageSettingsScreen> {
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(settingsControllerProvider.notifier).load();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     final state = ref.watch(settingsControllerProvider);
 

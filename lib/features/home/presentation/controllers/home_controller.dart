@@ -43,8 +43,10 @@ final class HomeController extends StateNotifier<HomeState> {
     );
 
     try {
-      final dashboard = await _getDashboardUseCase();
-      final recommendedJobs = await _getRecommendedJobsUseCase();
+      final dashboardFuture = _getDashboardUseCase();
+      final recommendedJobsFuture = _getRecommendedJobsUseCase();
+      final dashboard = await dashboardFuture;
+      final recommendedJobs = await recommendedJobsFuture;
 
       state = state.copyWith(
         isLoading: false,

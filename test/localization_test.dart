@@ -36,5 +36,21 @@ void main() {
       expect(english.text('12 ta vakansiya'), '12 jobs');
       expect(russian.text('4 ta bildirishnoma'), '4 уведомлений');
     });
+
+    test(
+      'keeps server content unchanged when translating known labels only',
+      () {
+        const cyrillic = AppLocalizations(
+          Locale.fromSubtags(languageCode: 'uz', scriptCode: 'Cyrl'),
+        );
+
+        expect(cyrillic.textKnown('Ish qidirish'), 'Иш қидириш');
+        expect(cyrillic.textKnown('Uzum Market'), 'Uzum Market');
+        expect(
+          cyrillic.textKnown('Senior Flutter Developer'),
+          'Senior Flutter Developer',
+        );
+      },
+    );
   });
 }
