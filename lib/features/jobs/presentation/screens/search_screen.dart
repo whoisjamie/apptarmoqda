@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -136,9 +137,11 @@ class _JobListCard extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              wasSaved
-                  ? 'Vakansiya saqlanganlardan olindi.'
-                  : 'Vakansiya saqlandi.',
+              context.tr(
+                wasSaved
+                    ? 'Vakansiya saqlanganlardan olindi.'
+                    : 'Vakansiya saqlandi.',
+              ),
             ),
           ),
         );
@@ -146,8 +149,10 @@ class _JobListCard extends ConsumerWidget {
         showLoginRequiredSheet(context, title: 'Saqlash uchun tizimga kiring');
       case JobActionResult.failure:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Amal bajarilmadi. Qayta urinib ko‘ring.'),
+          SnackBar(
+            content: Text(
+              context.tr('Amal bajarilmadi. Qayta urinib ko‘ring.'),
+            ),
           ),
         );
     }

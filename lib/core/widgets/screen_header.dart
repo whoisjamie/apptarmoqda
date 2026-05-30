@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 
 class ScreenHeader extends StatelessWidget {
@@ -23,10 +24,16 @@ class ScreenHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                context.tr(title),
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               if (subtitle != null) ...[
                 const SizedBox(height: AppSpacing.xs),
-                Text(subtitle!, style: Theme.of(context).textTheme.bodyMedium),
+                Text(
+                  context.tr(subtitle!),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
               ],
             ],
           ),

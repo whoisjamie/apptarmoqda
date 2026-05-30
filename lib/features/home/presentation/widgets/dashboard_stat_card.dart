@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -37,7 +38,10 @@ class DashboardStatCard extends StatelessWidget {
               ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: AppSpacing.xs),
-            Text(label, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              context.tr(label),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
         ),
       ),

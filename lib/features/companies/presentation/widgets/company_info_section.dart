@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/company.dart';
@@ -19,7 +20,7 @@ class CompanyInfoSection extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(
             company.description.isEmpty
-                ? 'Kompaniya haqida ma’lumot ko‘rsatilmagan.'
+                ? context.tr('Kompaniya haqida ma’lumot ko‘rsatilmagan.')
                 : company.description,
           ),
           if (company.website.isNotEmpty || company.contact.isNotEmpty) ...[

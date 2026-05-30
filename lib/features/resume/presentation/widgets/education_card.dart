@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/resume_education.dart';
@@ -27,18 +28,18 @@ class EducationCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   education.school.isEmpty
-                      ? 'O‘quv muassasasi'
+                      ? context.tr('O‘quv muassasasi')
                       : education.school,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
               IconButton(
-                tooltip: 'Tahrirlash',
+                tooltip: context.tr('Tahrirlash'),
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined),
               ),
               IconButton(
-                tooltip: 'O‘chirish',
+                tooltip: context.tr('O‘chirish'),
                 onPressed: onDelete,
                 icon: const Icon(Icons.delete_outline_rounded),
               ),

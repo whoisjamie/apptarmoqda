@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/resume_job_preferences.dart';
@@ -33,7 +34,7 @@ class JobPreferencesCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  'Ish xohishlari',
+                  context.tr('Ish xohishlari'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
@@ -42,7 +43,9 @@ class JobPreferencesCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            parts.isEmpty ? 'Hali to‘ldirilmagan' : parts.join(' · '),
+            parts.isEmpty
+                ? context.tr('Hali to‘ldirilmagan')
+                : parts.map(context.tr).join(' · '),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           if (preferences.min != null || preferences.max != null) ...[

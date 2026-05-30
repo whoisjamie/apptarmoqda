@@ -14,7 +14,9 @@ final settingsControllerProvider =
     });
 
 final class SettingsController extends StateNotifier<SettingsState> {
-  SettingsController(this._ref) : super(const SettingsState());
+  SettingsController(this._ref) : super(const SettingsState()) {
+    load();
+  }
 
   final Ref _ref;
 

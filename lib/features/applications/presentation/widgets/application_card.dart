@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/application.dart';
@@ -49,9 +50,9 @@ class ApplicationCard extends StatelessWidget {
             Text(
               [
                 if (application.appliedAt.isNotEmpty)
-                  'Yuborilgan: ${application.appliedAt}',
+                  context.tr('Yuborilgan: ${application.appliedAt}'),
                 if (application.updatedAt.isNotEmpty)
-                  'Yangilangan: ${application.updatedAt}',
+                  context.tr('Yangilangan: ${application.updatedAt}'),
               ].join(' · '),
               style: Theme.of(context).textTheme.bodySmall,
             ),

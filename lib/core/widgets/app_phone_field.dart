@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../app/localization/app_localizations.dart';
+
 class AppPhoneField extends StatelessWidget {
   const AppPhoneField({
     this.controller,
@@ -21,17 +23,22 @@ class AppPhoneField extends StatelessWidget {
       controller: controller,
       keyboardType: TextInputType.phone,
       textInputAction: textInputAction,
-      validator: validator,
+      validator: validator == null
+          ? null
+          : (value) {
+              final message = validator!(value);
+              return message == null ? null : context.tr(message);
+            },
       onChanged: onChanged,
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,
         LengthLimitingTextInputFormatter(9),
       ],
-      decoration: const InputDecoration(
-        labelText: 'Telefon raqam',
+      decoration: InputDecoration(
+        labelText: context.tr('Telefon raqam'),
         hintText: '90 123 45 67',
         prefixText: '+998 ',
-        prefixIcon: Icon(Icons.phone_iphone_rounded),
+        prefixIcon: const Icon(Icons.phone_iphone_rounded),
       ),
     );
   }

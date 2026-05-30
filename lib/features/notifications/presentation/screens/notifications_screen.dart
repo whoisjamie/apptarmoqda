@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -149,8 +150,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                           .deleteOne(notification.id);
                       if (!context.mounted || !deleted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Bildirishnoma o‘chirildi.'),
+                        SnackBar(
+                          content: Text(
+                            context.tr('Bildirishnoma o‘chirildi.'),
+                          ),
                         ),
                       );
                     },

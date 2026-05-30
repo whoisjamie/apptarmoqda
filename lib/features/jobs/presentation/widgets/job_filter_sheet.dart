@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/job_search_query.dart';
@@ -199,12 +200,17 @@ class _DropdownField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
       initialValue: value,
-      decoration: InputDecoration(labelText: label),
+      decoration: InputDecoration(labelText: context.tr(label)),
       items: [
-        const DropdownMenuItem<String>(value: null, child: Text('Hammasi')),
+        DropdownMenuItem<String>(
+          value: null,
+          child: Text(context.tr('Hammasi')),
+        ),
         ...options.entries.map(
-          (entry) =>
-              DropdownMenuItem(value: entry.key, child: Text(entry.value)),
+          (entry) => DropdownMenuItem(
+            value: entry.key,
+            child: Text(context.tr(entry.value)),
+          ),
         ),
       ],
       onChanged: onChanged,
@@ -223,7 +229,7 @@ class _NumberField extends StatelessWidget {
     return TextField(
       controller: controller,
       keyboardType: TextInputType.number,
-      decoration: InputDecoration(labelText: label),
+      decoration: InputDecoration(labelText: context.tr(label)),
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
+
 class AppSearchField extends StatelessWidget {
   const AppSearchField({
     this.controller,
@@ -24,12 +26,12 @@ class AppSearchField extends StatelessWidget {
       onSubmitted: onSubmitted,
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
-        hintText: hintText,
+        hintText: context.tr(hintText),
         prefixIcon: const Icon(Icons.search_rounded),
         suffixIcon: onFilterTap == null
             ? null
             : IconButton(
-                tooltip: 'Filtrlar',
+                tooltip: context.tr('Filtrlar'),
                 onPressed: onFilterTap,
                 icon: const Icon(Icons.tune_rounded),
               ),

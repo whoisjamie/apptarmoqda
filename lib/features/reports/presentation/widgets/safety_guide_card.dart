@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -27,7 +28,7 @@ class SafetyGuideCard extends StatelessWidget {
               children: [
                 const Icon(Icons.check_circle_outline_rounded, size: 20),
                 const SizedBox(width: AppSpacing.sm),
-                Expanded(child: Text(item)),
+                Expanded(child: Text(context.tr(item))),
               ],
             ),
             const SizedBox(height: AppSpacing.sm),

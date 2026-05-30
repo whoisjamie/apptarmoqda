@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -23,7 +24,10 @@ class SettingsSection extends StatelessWidget {
         SectionHeader(title: title),
         if (subtitle != null) ...[
           const SizedBox(height: AppSpacing.xs),
-          Text(subtitle!, style: Theme.of(context).textTheme.bodySmall),
+          Text(
+            context.tr(subtitle!),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ],
         const SizedBox(height: AppSpacing.sm),
         AppCard(

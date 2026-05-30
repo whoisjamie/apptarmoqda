@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import 'app_card.dart';
@@ -70,7 +71,10 @@ class JobCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      context.tr(title),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
@@ -78,7 +82,7 @@ class JobCard extends StatelessWidget {
                       runSpacing: AppSpacing.xs,
                       children: [
                         Text(
-                          companyName,
+                          context.tr(companyName),
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         if (isVerified) const VerifiedBadge(),

@@ -2,6 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../controllers/resume_controller.dart';
@@ -63,9 +64,11 @@ class ResumeUploadScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success
-              ? state.successMessage ?? 'Fayl yuklandi.'
-              : state.errorMessage ?? 'Fayl yuklanmadi.',
+          context.tr(
+            success
+                ? state.successMessage ?? 'Fayl yuklandi.'
+                : state.errorMessage ?? 'Fayl yuklanmadi.',
+          ),
         ),
       ),
     );

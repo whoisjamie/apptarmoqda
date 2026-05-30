@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 
 class AppLoadingView extends StatelessWidget {
@@ -18,7 +19,7 @@ class AppLoadingView extends StatelessWidget {
             const CircularProgressIndicator(),
             const SizedBox(height: AppSpacing.md),
             Text(
-              message,
+              context.tr(message),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium,
             ),

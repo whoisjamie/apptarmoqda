@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
+
 class AppTextField extends StatelessWidget {
   const AppTextField({
     required this.label,
@@ -33,11 +35,16 @@ class AppTextField extends StatelessWidget {
       keyboardType: keyboardType,
       obscureText: obscureText,
       textInputAction: textInputAction,
-      validator: validator,
+      validator: validator == null
+          ? null
+          : (value) {
+              final message = validator!(value);
+              return message == null ? null : context.tr(message);
+            },
       onChanged: onChanged,
       decoration: InputDecoration(
-        labelText: label,
-        hintText: hintText,
+        labelText: context.tr(label),
+        hintText: hintText == null ? null : context.tr(hintText!),
         prefixIcon: prefixIcon == null ? null : Icon(prefixIcon),
         suffixIcon: suffixIcon,
       ),

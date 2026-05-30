@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 
@@ -36,7 +37,10 @@ class AppBottomSheetContainer extends StatelessWidget {
             ),
             if (title != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              Text(title!, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                context.tr(title!),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
             ],
             const SizedBox(height: AppSpacing.lg),
             child,

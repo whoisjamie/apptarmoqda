@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/resume_contact.dart';
@@ -115,9 +116,11 @@ class _EditContactScreenState extends ConsumerState<EditContactScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success
-              ? state.successMessage ?? 'Saqlandi.'
-              : state.errorMessage ?? 'Saqlab bo‘lmadi.',
+          context.tr(
+            success
+                ? state.successMessage ?? 'Saqlandi.'
+                : state.errorMessage ?? 'Saqlab bo‘lmadi.',
+          ),
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/app_language.dart';
@@ -39,8 +40,8 @@ class _LanguageSettingsScreenState
           ),
           const SizedBox(height: AppSpacing.lg),
           const AppInfoBanner(
-            title: 'MVP eslatmasi',
-            message: 'To‘liq tarjima keyingi versiyada qo‘shiladi.',
+            title: 'Til darhol yangilanadi',
+            message: 'Tanlangan til shu qurilmada saqlanadi.',
           ),
           const SizedBox(height: AppSpacing.lg),
           AppCard(
@@ -72,8 +73,8 @@ class _LanguageSettingsScreenState
         .read(settingsControllerProvider.notifier)
         .updateLanguage(language);
     if (!context.mounted || !saved) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Til sozlamasi saqlandi.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.tr('Til sozlamasi saqlandi.'))),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
@@ -18,7 +19,7 @@ class SalaryLabel extends StatelessWidget {
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
-            salary,
+            context.tr(salary),
             overflow: TextOverflow.ellipsis,
             style:
                 (compact

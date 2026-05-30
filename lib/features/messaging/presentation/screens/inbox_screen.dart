@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -70,7 +71,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
       showBackButton: false,
       actions: [
         IconButton(
-          tooltip: 'Bildirishnomalar',
+          tooltip: context.tr('Bildirishnomalar'),
           onPressed: () => context.push(RoutePaths.notifications),
           icon: const Icon(Icons.notifications_none_rounded),
         ),
@@ -91,7 +92,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                   ),
                 ),
                 IconButton.filledTonal(
-                  tooltip: 'Yangilash',
+                  tooltip: context.tr('Yangilash'),
                   onPressed: state.isRefreshing
                       ? null
                       : () => ref

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/resume_skills.dart';
@@ -83,9 +84,11 @@ class _SkillsLanguagesScreenState extends ConsumerState<SkillsLanguagesScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success
-              ? state.successMessage ?? 'Saqlandi.'
-              : state.errorMessage ?? 'Saqlab bo‘lmadi.',
+          context.tr(
+            success
+                ? state.successMessage ?? 'Saqlandi.'
+                : state.errorMessage ?? 'Saqlab bo‘lmadi.',
+          ),
         ),
       ),
     );

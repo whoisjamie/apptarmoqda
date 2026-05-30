@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -83,8 +84,8 @@ class HelpSupportScreen extends StatelessWidget {
 
   void _showFutureMessage(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Bu imkoniyat keyingi versiyada qo‘shiladi.'),
+      SnackBar(
+        content: Text(context.tr('Bu imkoniyat keyingi versiyada qo‘shiladi.')),
       ),
     );
   }

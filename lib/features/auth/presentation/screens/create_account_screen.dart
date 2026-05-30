@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/utils/validators.dart';
@@ -89,9 +90,11 @@ class _CreateAccountScreenState extends ConsumerState<CreateAccountScreen> {
                   if (authState.isUsernameAvailable != null) ...[
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      authState.isUsernameAvailable!
-                          ? 'Username bo‘sh.'
-                          : 'Bu username band yoki noto‘g‘ri.',
+                      context.tr(
+                        authState.isUsernameAvailable!
+                            ? 'Username bo‘sh.'
+                            : 'Bu username band yoki noto‘g‘ri.',
+                      ),
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: authState.isUsernameAvailable!
                             ? Theme.of(context).colorScheme.primary

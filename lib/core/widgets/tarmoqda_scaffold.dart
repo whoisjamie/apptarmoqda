@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 
 class TarmoqdaScaffold extends StatelessWidget {
@@ -31,7 +32,7 @@ class TarmoqdaScaffold extends StatelessWidget {
       appBar: showAppBar
           ? AppBar(
               automaticallyImplyLeading: showBackButton ?? true,
-              title: title == null ? null : Text(title!),
+              title: title == null ? null : Text(context.tr(title!)),
               actions: actions,
             )
           : null,

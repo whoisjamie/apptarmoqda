@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 import 'secondary_button.dart';
 
@@ -32,13 +33,13 @@ class AppEmptyState extends StatelessWidget {
             Icon(icon, size: 48, color: colorScheme.primary),
             const SizedBox(height: AppSpacing.md),
             Text(
-              title,
+              context.tr(title),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              message,
+              context.tr(message),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium,
             ),

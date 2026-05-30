@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_spacing.dart';
 
 class AppButtonContent extends StatelessWidget {
@@ -31,7 +32,7 @@ class AppButtonContent extends StatelessWidget {
     }
 
     if (icon == null) {
-      return Text(label);
+      return Text(context.tr(label));
     }
 
     return Row(
@@ -39,7 +40,7 @@ class AppButtonContent extends StatelessWidget {
       children: [
         Icon(icon, size: 20),
         const SizedBox(width: AppSpacing.sm),
-        Flexible(child: Text(label)),
+        Flexible(child: Text(context.tr(label))),
       ],
     );
   }

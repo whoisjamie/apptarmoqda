@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/job.dart';
@@ -41,12 +42,12 @@ class JobDetailHeader extends StatelessWidget {
                 onTap: isSaving ? null : onSaveTap,
               ),
               IconButton(
-                tooltip: 'Ulashish',
+                tooltip: context.tr('Ulashish'),
                 onPressed: onShareTap,
                 icon: const Icon(Icons.ios_share_rounded),
               ),
               IconButton(
-                tooltip: 'Shikoyat qilish',
+                tooltip: context.tr('Shikoyat qilish'),
                 onPressed: onReportTap,
                 icon: const Icon(Icons.flag_outlined),
               ),

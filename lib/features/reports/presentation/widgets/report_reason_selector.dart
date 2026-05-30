@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../domain/entities/report_category.dart';
 
@@ -21,7 +22,7 @@ class ReportReasonSelector extends StatelessWidget {
       children: [
         for (final category in ReportCategory.values)
           ChoiceChip(
-            label: Text(category.label),
+            label: Text(context.tr(category.label)),
             selected: selected == category,
             onSelected: (_) => onChanged(category),
           ),

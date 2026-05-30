@@ -13,6 +13,10 @@ void main() {
       expect(AppLanguage.fromKey('uz_cyrl'), AppLanguage.uzbekCyrillic);
       expect(AppLanguage.fromKey('missing'), AppLanguage.uzbekLatin);
       expect(AppLanguage.fromKey(null), AppLanguage.uzbekLatin);
+      expect(AppLanguage.uzbekLatin.locale.scriptCode, 'Latn');
+      expect(AppLanguage.uzbekCyrillic.locale.scriptCode, 'Cyrl');
+      expect(AppLanguage.english.locale.languageCode, 'en');
+      expect(AppLanguage.russian.locale.languageCode, 'ru');
     });
   });
 

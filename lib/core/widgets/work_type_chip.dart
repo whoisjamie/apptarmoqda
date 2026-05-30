@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
+
 class WorkTypeChip extends StatelessWidget {
   const WorkTypeChip({
     required this.label,
@@ -14,7 +16,7 @@ class WorkTypeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Chip(
       avatar: Icon(icon, size: 16),
-      label: Text(label),
+      label: Text(context.tr(label)),
       visualDensity: VisualDensity.compact,
     );
   }

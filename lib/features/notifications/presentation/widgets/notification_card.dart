@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/app_notification.dart';
@@ -49,7 +50,7 @@ class NotificationCard extends StatelessWidget {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'O‘chirish',
+                      tooltip: context.tr('O‘chirish'),
                       onPressed: onDelete,
                       icon: const Icon(Icons.delete_outline_rounded),
                     ),

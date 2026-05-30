@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 
 class NotificationFilterBar extends StatelessWidget {
@@ -18,12 +19,12 @@ class NotificationFilterBar extends StatelessWidget {
       spacing: AppSpacing.sm,
       children: [
         ChoiceChip(
-          label: const Text('Barchasi'),
+          label: Text(context.tr('Barchasi')),
           selected: !unreadOnly,
           onSelected: (_) => onChanged(false),
         ),
         ChoiceChip(
-          label: const Text('O‘qilmagan'),
+          label: Text(context.tr('O‘qilmagan')),
           selected: unreadOnly,
           onSelected: (_) => onChanged(true),
         ),

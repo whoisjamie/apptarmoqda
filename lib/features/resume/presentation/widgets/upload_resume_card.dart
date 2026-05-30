@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -32,7 +33,7 @@ class UploadResumeCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(
-                  'Rezyume fayli',
+                  context.tr('Rezyume fayli'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),
@@ -49,9 +50,11 @@ class UploadResumeCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            hasFile
-                ? 'Fayl yuklangan. Yangi fayl yuklasangiz, u almashtiriladi.'
-                : 'PDF, DOC yoki DOCX fayl yuklang. Maksimal hajm 5MB.',
+            context.tr(
+              hasFile
+                  ? 'Fayl yuklangan. Yangi fayl yuklasangiz, u almashtiriladi.'
+                  : 'PDF, DOC yoki DOCX fayl yuklang. Maksimal hajm 5MB.',
+            ),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: AppSpacing.lg),

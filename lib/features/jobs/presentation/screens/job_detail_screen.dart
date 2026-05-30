@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -59,8 +60,10 @@ class JobDetailScreen extends ConsumerWidget {
                   },
                   onShareTap: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Ulashish keyingi bosqichda qo‘shiladi.'),
+                      SnackBar(
+                        content: Text(
+                          context.tr('Ulashish keyingi bosqichda qo‘shiladi.'),
+                        ),
                       ),
                     );
                   },
@@ -104,8 +107,10 @@ class JobDetailScreen extends ConsumerWidget {
                     onTap: () {
                       if (job.company.id.isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Kompaniya profili mavjud emas'),
+                          SnackBar(
+                            content: Text(
+                              context.tr('Kompaniya profili mavjud emas'),
+                            ),
                           ),
                         );
                         return;
@@ -153,9 +158,11 @@ class JobDetailScreen extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              wasSaved
-                  ? 'Vakansiya saqlanganlardan olindi.'
-                  : 'Vakansiya saqlandi.',
+              context.tr(
+                wasSaved
+                    ? 'Vakansiya saqlanganlardan olindi.'
+                    : 'Vakansiya saqlandi.',
+              ),
             ),
           ),
         );
@@ -163,8 +170,10 @@ class JobDetailScreen extends ConsumerWidget {
         showLoginRequiredSheet(context, title: 'Saqlash uchun tizimga kiring');
       case JobActionResult.failure:
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Amal bajarilmadi. Qayta urinib ko‘ring.'),
+          SnackBar(
+            content: Text(
+              context.tr('Amal bajarilmadi. Qayta urinib ko‘ring.'),
+            ),
           ),
         );
     }
@@ -199,8 +208,10 @@ class JobDetailScreen extends ConsumerWidget {
     );
     if (!context.mounted || submitted != true) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+      SnackBar(
+        content: Text(
+          context.tr('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+        ),
       ),
     );
   }

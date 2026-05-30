@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
@@ -28,7 +29,7 @@ class VerifiedBadge extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.xs),
           Text(
-            'Tasdiqlangan',
+            context.tr('Tasdiqlangan'),
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: AppColors.onSuccessContainer,
             ),

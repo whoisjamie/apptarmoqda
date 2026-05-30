@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -24,7 +25,7 @@ class ApplicationSummaryCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               Text(
-                'So‘nggi faollik',
+                context.tr('So‘nggi faollik'),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ],
@@ -32,7 +33,7 @@ class ApplicationSummaryCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           if (items.isEmpty)
             Text(
-              'Hozircha yangi faollik yo‘q.',
+              context.tr('Hozircha yangi faollik yo‘q.'),
               style: Theme.of(context).textTheme.bodyMedium,
             )
           else

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
+
 class SectionHeader extends StatelessWidget {
   const SectionHeader({required this.title, this.action, super.key});
 
@@ -11,7 +13,10 @@ class SectionHeader extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(title, style: Theme.of(context).textTheme.titleMedium),
+          child: Text(
+            context.tr(title),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         ),
         ?action,
       ],

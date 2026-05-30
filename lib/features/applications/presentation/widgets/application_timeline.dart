@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/application_stage.dart';
@@ -15,7 +16,10 @@ class ApplicationTimeline extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Jarayon', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.tr('Jarayon'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: AppSpacing.md),
           ...ApplicationStage.values.map(
             (stage) => Padding(

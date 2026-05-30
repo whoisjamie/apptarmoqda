@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/resume.dart';
@@ -55,9 +56,15 @@ class ProfileHeader extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(headline, style: Theme.of(context).textTheme.bodyMedium),
+                Text(
+                  context.tr(headline),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(_metaLine, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  context.tr(_metaLine),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ],
             ),
           ),

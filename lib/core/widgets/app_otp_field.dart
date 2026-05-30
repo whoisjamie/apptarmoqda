@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../app/localization/app_localizations.dart';
+
 class AppOtpField extends StatelessWidget {
   const AppOtpField({
     this.controller,
@@ -20,7 +22,12 @@ class AppOtpField extends StatelessWidget {
       keyboardType: TextInputType.number,
       textInputAction: TextInputAction.done,
       textAlign: TextAlign.center,
-      validator: validator,
+      validator: validator == null
+          ? null
+          : (value) {
+              final message = validator!(value);
+              return message == null ? null : context.tr(message);
+            },
       onChanged: onChanged,
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,
@@ -30,11 +37,11 @@ class AppOtpField extends StatelessWidget {
         letterSpacing: 12,
         fontWeight: FontWeight.w800,
       ),
-      decoration: const InputDecoration(
-        labelText: 'Tasdiqlash kodi',
+      decoration: InputDecoration(
+        labelText: context.tr('Tasdiqlash kodi'),
         hintText: '000000',
         counterText: '',
-        prefixIcon: Icon(Icons.password_rounded),
+        prefixIcon: const Icon(Icons.password_rounded),
       ),
       maxLength: 6,
     );

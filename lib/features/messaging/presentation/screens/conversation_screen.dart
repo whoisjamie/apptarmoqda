@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -84,14 +85,14 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       title: conversation?.title ?? 'Suhbat',
       actions: [
         IconButton(
-          tooltip: 'Arxivlash',
+          tooltip: context.tr('Arxivlash'),
           onPressed: conversation == null
               ? null
               : () => _showArchiveSheet(context, state.isArchiving),
           icon: const Icon(Icons.archive_outlined),
         ),
         IconButton(
-          tooltip: 'Shikoyat qilish',
+          tooltip: context.tr('Shikoyat qilish'),
           onPressed: conversation == null
               ? null
               : () => _showReportSheet(context, widget.conversationId),
@@ -108,9 +109,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
               )
               .send(text);
           if (context.mounted && sent) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Xabar yuborildi.')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.tr('Xabar yuborildi.'))),
+            );
           }
           return sent;
         },
@@ -186,9 +187,9 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
             ref
                 .read(inboxControllerProvider.notifier)
                 .removeConversation(widget.conversationId);
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Suhbat arxivlandi.')));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.tr('Suhbat arxivlandi.'))),
+            );
             context.go(RoutePaths.inbox);
           },
         );
@@ -212,8 +213,10 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
     );
     if (!context.mounted || submitted != true) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+      SnackBar(
+        content: Text(
+          context.tr('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+        ),
       ),
     );
   }

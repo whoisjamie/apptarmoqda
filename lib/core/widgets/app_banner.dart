@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
@@ -89,14 +90,14 @@ class _AppBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  context.tr(title),
                   style: Theme.of(
                     context,
                   ).textTheme.titleSmall?.copyWith(color: foregroundColor),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  message,
+                  context.tr(message),
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: foregroundColor),

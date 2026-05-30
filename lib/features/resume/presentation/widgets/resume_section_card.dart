@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -30,9 +31,15 @@ class ResumeSectionCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Theme.of(context).textTheme.titleSmall),
+                Text(
+                  context.tr(title),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
                 const SizedBox(height: AppSpacing.xs),
-                Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  context.tr(subtitle),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ],
             ),
           ),

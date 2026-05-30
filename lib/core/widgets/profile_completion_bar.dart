@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/localization/app_localizations.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
@@ -25,7 +26,10 @@ class ProfileCompletionBar extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+              child: Text(
+                context.tr(label),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
             Text(
               '$percent%',

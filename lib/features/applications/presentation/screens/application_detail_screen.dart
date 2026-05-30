@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -67,16 +68,18 @@ class ApplicationDetailScreen extends ConsumerWidget {
     if (success) {
       await ref.read(applicationsControllerProvider.notifier).load();
       if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Ariza qaytarib olindi.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.tr('Ariza qaytarib olindi.'))),
+      );
       context.go(RoutePaths.applications);
       return;
     }
 
     final state = ref.read(applicationDetailControllerProvider(applicationId));
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(state.errorMessage ?? 'Amal bajarilmadi.')),
+      SnackBar(
+        content: Text(context.tr(state.errorMessage ?? 'Amal bajarilmadi.')),
+      ),
     );
   }
 }

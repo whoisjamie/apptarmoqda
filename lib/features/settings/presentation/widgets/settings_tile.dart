@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
+
 class SettingsTile extends StatelessWidget {
   const SettingsTile({
     required this.icon,
@@ -23,8 +25,8 @@ class SettingsTile extends StatelessWidget {
     return ListTile(
       enabled: enabled,
       leading: Icon(icon),
-      title: Text(title),
-      subtitle: subtitle == null ? null : Text(subtitle!),
+      title: Text(context.tr(title)),
+      subtitle: subtitle == null ? null : Text(context.tr(subtitle!)),
       trailing:
           trailing ??
           (onTap == null ? null : const Icon(Icons.chevron_right_rounded)),

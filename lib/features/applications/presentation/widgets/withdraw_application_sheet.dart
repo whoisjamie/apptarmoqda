@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -14,7 +15,9 @@ Future<bool> showWithdrawApplicationSheet(BuildContext context) async {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Bu ariza faol jarayondan olib tashlanadi. Davom etasizmi?',
+              context.tr(
+                'Bu ariza faol jarayondan olib tashlanadi. Davom etasizmi?',
+              ),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.lg),

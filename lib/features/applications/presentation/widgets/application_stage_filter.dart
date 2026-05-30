@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../domain/entities/application_stage.dart';
 
 class ApplicationStageFilter extends StatelessWidget {
@@ -21,7 +22,7 @@ class ApplicationStageFilter extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: FilterChip(
-              label: const Text('Barchasi'),
+              label: Text(context.tr('Barchasi')),
               selected: selectedStage == null,
               onSelected: (_) => onChanged(null),
             ),
@@ -30,7 +31,7 @@ class ApplicationStageFilter extends StatelessWidget {
             (stage) => Padding(
               padding: const EdgeInsets.only(right: 8),
               child: FilterChip(
-                label: Text(stage.label),
+                label: Text(context.tr(stage.label)),
                 selected: selectedStage == stage,
                 onSelected: (_) => onChanged(stage),
               ),

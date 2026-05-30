@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 
@@ -36,7 +37,10 @@ class _SkillChipEditorState extends State<SkillChipEditor> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.label, style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            context.tr(widget.label),
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: AppSpacing.md),
           Wrap(
             spacing: AppSpacing.sm,
@@ -62,7 +66,7 @@ class _SkillChipEditorState extends State<SkillChipEditor> {
               ),
               const SizedBox(width: AppSpacing.sm),
               IconButton.filled(
-                tooltip: 'Qo‘shish',
+                tooltip: context.tr('Qo‘shish'),
                 onPressed: _add,
                 icon: const Icon(Icons.add_rounded),
               ),

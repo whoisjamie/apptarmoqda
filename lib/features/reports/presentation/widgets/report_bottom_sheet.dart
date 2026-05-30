@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/report_category.dart';
@@ -48,7 +49,10 @@ class _ReportBottomSheetState extends ConsumerState<ReportBottomSheet> {
                 'Hisobot TARMOQDA jamoasiga yuboriladi va ko‘rib chiqiladi.',
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Sabab', style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            context.tr('Sabab'),
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: AppSpacing.sm),
           ReportReasonSelector(
             selected: _category,

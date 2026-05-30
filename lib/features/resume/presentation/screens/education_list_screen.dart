@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -63,18 +64,20 @@ class EducationListScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Ta’limni o‘chirish'),
-        content: const Text(
-          'Bu ta’lim ma’lumoti rezyumedan o‘chiriladi. Davom etasizmi?',
+        title: Text(context.tr('Ta’limni o‘chirish')),
+        content: Text(
+          context.tr(
+            'Bu ta’lim ma’lumoti rezyumedan o‘chiriladi. Davom etasizmi?',
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Bekor qilish'),
+            child: Text(context.tr('Bekor qilish')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('O‘chirish'),
+            child: Text(context.tr('O‘chirish')),
           ),
         ],
       ),
@@ -89,9 +92,11 @@ class EducationListScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success
-              ? state.successMessage ?? 'O‘chirildi.'
-              : state.errorMessage ?? 'O‘chirib bo‘lmadi.',
+          context.tr(
+            success
+                ? state.successMessage ?? 'O‘chirildi.'
+                : state.errorMessage ?? 'O‘chirib bo‘lmadi.',
+          ),
         ),
       ),
     );

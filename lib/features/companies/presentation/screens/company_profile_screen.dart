@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../reports/domain/entities/report_target_type.dart';
@@ -29,7 +30,7 @@ class CompanyProfileScreen extends ConsumerWidget {
       title: 'Kompaniya',
       actions: [
         IconButton(
-          tooltip: 'Shikoyat qilish',
+          tooltip: context.tr('Shikoyat qilish'),
           onPressed: company == null
               ? null
               : () => _showReportSheet(context, company.id),
@@ -78,8 +79,10 @@ class CompanyProfileScreen extends ConsumerWidget {
     );
     if (!context.mounted || submitted != true) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+      SnackBar(
+        content: Text(
+          context.tr('Hisobot yuborildi. TARMOQDA jamoasi ko‘rib chiqadi.'),
+        ),
       ),
     );
   }
