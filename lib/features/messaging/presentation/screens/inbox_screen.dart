@@ -27,7 +27,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
 
     if (authState.status == AuthStatus.unknown) {
       return const TarmoqdaScaffold(
-        title: 'Inbox',
+        title: 'Xabarlar',
         showBackButton: false,
         body: AppLoadingView(message: 'Sessiya tekshirilmoqda...'),
       );
@@ -36,14 +36,26 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     if (!authState.isAuthenticated) {
       _loaded = false;
       return TarmoqdaScaffold(
-        title: 'Inbox',
+        title: 'Xabarlar',
         showBackButton: false,
-        body: AppEmptyState(
-          icon: Icons.lock_outline_rounded,
-          title: 'Tizimga kiring',
-          message: 'Xabarlarni ko‘rish uchun tizimga kiring.',
-          actionLabel: 'Kirish',
-          onAction: () => context.go(RoutePaths.signIn),
+        body: ListView(
+          children: [
+            const AppEmptyState(
+              icon: Icons.lock_outline_rounded,
+              title: 'Tizimga kiring',
+              message: 'Xabarlarni ko‘rish uchun tizimga kiring.',
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PrimaryButton(
+              label: 'Kirish',
+              onPressed: () => context.go(RoutePaths.signIn),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            SecondaryButton(
+              label: 'Ish qidirish',
+              onPressed: () => context.go(RoutePaths.search),
+            ),
+          ],
         ),
       );
     }
@@ -54,7 +66,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     }
 
     return TarmoqdaScaffold(
-      title: 'Inbox',
+      title: 'Xabarlar',
       showBackButton: false,
       actions: [
         IconButton(

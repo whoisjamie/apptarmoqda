@@ -24,6 +24,10 @@ abstract final class RouteNames {
   static const companyProfile = 'companyProfile';
   static const reports = 'reports';
   static const safety = 'safety';
+  static const settings = 'settings';
+  static const settingsLanguage = 'settingsLanguage';
+  static const settingsAccount = 'settingsAccount';
+  static const settingsHelp = 'settingsHelp';
   static const profile = 'profile';
   static const profileEditBasic = 'profileEditBasic';
   static const profileContact = 'profileContact';
@@ -62,6 +66,10 @@ abstract final class RoutePaths {
   static const companyProfilePattern = '/companies/:id';
   static const reports = '/reports';
   static const safety = '/safety';
+  static const settings = '/settings';
+  static const settingsLanguage = '/settings/language';
+  static const settingsAccount = '/settings/account';
+  static const settingsHelp = '/settings/help';
   static const profile = '/profile';
   static const profileEditBasic = '/profile/edit-basic';
   static const profileContact = '/profile/contact';

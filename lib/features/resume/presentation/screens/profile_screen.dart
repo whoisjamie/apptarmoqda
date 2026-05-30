@@ -182,6 +182,13 @@ class _AuthenticatedProfileViewState
                   subtitle: 'Yuborilgan shikoyatlar holati',
                   onTap: () => context.push(RoutePaths.reports),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                ResumeSectionCard(
+                  icon: Icons.settings_outlined,
+                  title: 'Sozlamalar',
+                  subtitle: 'Til, akkaunt va yordam bo‘limlari',
+                  onTap: () => context.push(RoutePaths.settings),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 DangerButton(
                   label: 'Chiqish',

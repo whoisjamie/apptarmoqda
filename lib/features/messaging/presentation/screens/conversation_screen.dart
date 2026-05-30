@@ -46,12 +46,25 @@ class _ConversationScreenState extends ConsumerState<ConversationScreen> {
       _loaded = false;
       return TarmoqdaScaffold(
         title: 'Suhbat',
-        body: AppEmptyState(
-          icon: Icons.lock_outline_rounded,
-          title: 'Tizimga kiring',
-          message: 'Xabarlarni ko‘rish uchun tizimga kiring.',
-          actionLabel: 'Kirish',
-          onAction: () => context.go(RoutePaths.signIn),
+        body: ListView(
+          padding: const EdgeInsets.all(AppSpacing.screenHorizontal),
+          children: [
+            const AppEmptyState(
+              icon: Icons.lock_outline_rounded,
+              title: 'Tizimga kiring',
+              message: 'Xabarlarni ko‘rish uchun tizimga kiring.',
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PrimaryButton(
+              label: 'Kirish',
+              onPressed: () => context.go(RoutePaths.signIn),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            SecondaryButton(
+              label: 'Ish qidirish',
+              onPressed: () => context.go(RoutePaths.search),
+            ),
+          ],
         ),
       );
     }

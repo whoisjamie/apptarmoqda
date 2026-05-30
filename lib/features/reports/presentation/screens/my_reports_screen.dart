@@ -36,12 +36,25 @@ class _MyReportsScreenState extends ConsumerState<MyReportsScreen> {
       _loaded = false;
       return TarmoqdaScaffold(
         title: 'Hisobotlar',
-        body: AppEmptyState(
-          title: 'Tizimga kiring',
-          message: 'Yuborgan hisobotlaringizni ko‘rish uchun tizimga kiring.',
-          icon: Icons.lock_outline_rounded,
-          actionLabel: 'Kirish',
-          onAction: () => context.go(RoutePaths.signIn),
+        body: ListView(
+          children: [
+            const AppEmptyState(
+              title: 'Tizimga kiring',
+              message:
+                  'Yuborgan hisobotlaringizni ko‘rish uchun tizimga kiring.',
+              icon: Icons.lock_outline_rounded,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            PrimaryButton(
+              label: 'Kirish',
+              onPressed: () => context.go(RoutePaths.signIn),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            SecondaryButton(
+              label: 'Ish qidirish',
+              onPressed: () => context.go(RoutePaths.search),
+            ),
+          ],
         ),
       );
     }

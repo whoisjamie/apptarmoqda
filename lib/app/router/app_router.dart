@@ -39,6 +39,10 @@ import '../../features/resume/presentation/screens/skills_languages_screen.dart'
 import '../../features/reports/presentation/screens/my_reports_screen.dart';
 import '../../features/reports/presentation/screens/safety_guide_screen.dart';
 import '../../features/saved_jobs/presentation/screens/saved_jobs_screen.dart';
+import '../../features/settings/presentation/screens/account_settings_screen.dart';
+import '../../features/settings/presentation/screens/help_support_screen.dart';
+import '../../features/settings/presentation/screens/language_settings_screen.dart';
+import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/shell/presentation/shell_screen.dart';
 import 'route_names.dart';
 
@@ -131,6 +135,26 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.safety,
         name: RouteNames.safety,
         builder: (context, state) => const SafetyGuideScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.settings,
+        name: RouteNames.settings,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.settingsLanguage,
+        name: RouteNames.settingsLanguage,
+        builder: (context, state) => const LanguageSettingsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.settingsAccount,
+        name: RouteNames.settingsAccount,
+        builder: (context, state) => const AccountSettingsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.settingsHelp,
+        name: RouteNames.settingsHelp,
+        builder: (context, state) => const HelpSupportScreen(),
       ),
       GoRoute(
         path: RoutePaths.profileEditBasic,
@@ -292,7 +316,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     ],
     errorBuilder: (context, state) {
       return const Scaffold(
-        body: AppErrorView(message: 'This page could not be found.'),
+        body: AppErrorView(message: 'Bu sahifa topilmadi.'),
       );
     },
   );

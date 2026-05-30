@@ -37,6 +37,11 @@ class InterviewsScreen extends ConsumerWidget {
               label: 'Kirish',
               onPressed: () => context.go(RoutePaths.signIn),
             ),
+            const SizedBox(height: AppSpacing.sm),
+            SecondaryButton(
+              label: 'Ish qidirish',
+              onPressed: () => context.go(RoutePaths.search),
+            ),
           ],
         ),
       );
@@ -85,7 +90,7 @@ class _AuthenticatedInterviewsViewState
               child: ListView(
                 children: [
                   const ScreenHeader(
-                    title: 'Upcoming suhbatlar',
+                    title: 'Yaqinlashayotgan suhbatlar',
                     subtitle: 'Bu ro‘yxat hozircha faqat o‘qish uchun.',
                   ),
                   const SizedBox(height: AppSpacing.lg),

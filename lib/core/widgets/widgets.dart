@@ -7,7 +7,6 @@ export 'app_loading_view.dart';
 export 'app_otp_field.dart';
 export 'app_password_field.dart';
 export 'app_phone_field.dart';
-export 'app_placeholder_view.dart';
 export 'app_search_field.dart';
 export 'app_success_state.dart';
 export 'app_text_button.dart';
