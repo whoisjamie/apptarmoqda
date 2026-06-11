@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../app/theme/app_spacing.dart';
 import 'app_button_content.dart';
@@ -31,7 +32,12 @@ class DangerButton extends StatelessWidget {
           backgroundColor: colorScheme.error,
           foregroundColor: colorScheme.onError,
         ),
-        onPressed: isLoading ? null : onPressed,
+        onPressed: isLoading || onPressed == null
+            ? null
+            : () {
+                HapticFeedback.mediumImpact();
+                onPressed!();
+              },
         child: AppButtonContent(
           label: label,
           icon: icon,

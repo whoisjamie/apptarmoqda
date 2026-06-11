@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_semantic_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import 'primary_button.dart';
 import 'app_state_icon.dart';
@@ -28,10 +28,10 @@ class AppSuccessState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const AppStateIcon(
+            AppStateIcon(
               icon: Icons.check_circle_outline_rounded,
-              foregroundColor: AppColors.onSuccessContainer,
-              backgroundColor: AppColors.successContainer,
+              foregroundColor: context.semanticColors.onSuccessContainer,
+              backgroundColor: context.semanticColors.successContainer,
             ),
             const SizedBox(height: AppSpacing.md),
             Text(

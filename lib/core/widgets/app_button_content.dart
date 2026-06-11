@@ -19,18 +19,28 @@ class AppButtonContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (isLoading) {
-      return SizedBox.square(
-        dimension: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          valueColor: AlwaysStoppedAnimation(
-            progressColor ?? Theme.of(context).colorScheme.onPrimary,
-          ),
-        ),
-      );
-    }
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 200),
+      child: KeyedSubtree(
+        key: ValueKey(isLoading),
+        child: isLoading ? _buildSpinner(context) : _buildLabel(context),
+      ),
+    );
+  }
 
+  Widget _buildSpinner(BuildContext context) {
+    return SizedBox.square(
+      dimension: 20,
+      child: CircularProgressIndicator(
+        strokeWidth: 2,
+        valueColor: AlwaysStoppedAnimation(
+          progressColor ?? Theme.of(context).colorScheme.onPrimary,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLabel(BuildContext context) {
     if (icon == null) {
       return Text(context.tr(label));
     }

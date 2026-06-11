@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/localization/app_localizations.dart';
 import '../../../core/widgets/tarmoqda_scaffold.dart';
+import '../../messaging/presentation/controllers/inbox_controller.dart';
 
-class ShellScreen extends StatelessWidget {
+class ShellScreen extends ConsumerWidget {
   const ShellScreen({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unreadMessages = ref.watch(
+      inboxControllerProvider.select((inboxState) => inboxState.unreadCount),
+    );
     return TarmoqdaScaffold(
       showAppBar: false,
       padding: EdgeInsets.zero,
@@ -18,6 +24,7 @@ class ShellScreen extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) {
+          HapticFeedback.selectionClick();
           navigationShell.goBranch(
             index,
             initialLocation: index == navigationShell.currentIndex,
@@ -40,8 +47,16 @@ class ShellScreen extends StatelessWidget {
             label: context.tr('Saqlangan'),
           ),
           NavigationDestination(
-            icon: const Icon(Icons.chat_bubble_outline_rounded),
-            selectedIcon: const Icon(Icons.chat_bubble_rounded),
+            icon: Badge(
+              isLabelVisible: unreadMessages > 0,
+              label: Text(unreadMessages > 9 ? '9+' : '$unreadMessages'),
+              child: const Icon(Icons.chat_bubble_outline_rounded),
+            ),
+            selectedIcon: Badge(
+              isLabelVisible: unreadMessages > 0,
+              label: Text(unreadMessages > 9 ? '9+' : '$unreadMessages'),
+              child: const Icon(Icons.chat_bubble_rounded),
+            ),
             label: context.tr('Xabarlar'),
           ),
           NavigationDestination(

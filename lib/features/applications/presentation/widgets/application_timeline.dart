@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/localization/app_localizations.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/application_stage.dart';
@@ -70,14 +69,16 @@ class _TimelineRow extends StatelessWidget {
     final backgroundColor = isRejected
         ? colorScheme.error
         : isCurrent
-        ? AppColors.tertiary
+        ? colorScheme.tertiary
         : isReached
         ? colorScheme.primary
         : colorScheme.surfaceContainerHigh;
     final foregroundColor = isReached
         ? isRejected
               ? colorScheme.onError
-              : Colors.white
+              : isCurrent
+              ? colorScheme.onTertiary
+              : colorScheme.onPrimary
         : colorScheme.outline;
 
     return IntrinsicHeight(

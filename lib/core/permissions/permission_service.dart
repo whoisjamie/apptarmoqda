@@ -1,5 +1,6 @@
 import 'package:permission_handler/permission_handler.dart';
 
+import '../utils/logger.dart';
 import 'permission_state.dart';
 
 final class PermissionService {
@@ -7,15 +8,26 @@ final class PermissionService {
 
   Future<AppPermissionStatus> check(AppPermissionKind kind) async {
     final permission = _permissionFor(kind);
-    return _mapStatus(await permission.status);
+    final status = _mapStatus(await permission.status);
+    AppLogger.debug(
+      'Permission status checked',
+      fields: {'permission': kind.name, 'status': status.name},
+    );
+    return status;
   }
 
   Future<AppPermissionStatus> request(AppPermissionKind kind) async {
     final permission = _permissionFor(kind);
-    return _mapStatus(await permission.request());
+    final status = _mapStatus(await permission.request());
+    AppLogger.debug(
+      'Permission requested',
+      fields: {'permission': kind.name, 'status': status.name},
+    );
+    return status;
   }
 
   Future<bool> openAppSettingsPage() {
+    AppLogger.debug('Opening app settings page');
     return openAppSettings();
   }
 

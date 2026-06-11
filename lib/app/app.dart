@@ -21,6 +21,8 @@ class App extends ConsumerWidget {
       title: 'TARMOQDA Candidate',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       locale: language.locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

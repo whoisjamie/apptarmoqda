@@ -54,16 +54,29 @@ class JobDetailHeader extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          Row(
             children: [
-              Text(
-                context.trKnown(job.company.name),
-                style: Theme.of(context).textTheme.titleMedium,
+              CompanyAvatar(
+                name: context.trKnown(job.company.name),
+                logoUrl: job.company.logoUrl,
+                heroTag: 'job-logo-${job.id}',
+                size: 40,
               ),
-              if (job.company.isVerified) const VerifiedBadge(),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      context.trKnown(job.company.name),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    if (job.company.isVerified) const VerifiedBadge(),
+                  ],
+                ),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),

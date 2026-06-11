@@ -29,6 +29,18 @@ void main() {
       expect(russian.text('Kirish'), 'Войти');
     });
 
+    test('translates personalized greeting and keeps the name as-is', () {
+      const english = AppLocalizations(Locale('en'));
+      const russian = AppLocalizations(Locale('ru'));
+      const cyrillic = AppLocalizations(
+        Locale.fromSubtags(languageCode: 'uz', scriptCode: 'Cyrl'),
+      );
+
+      expect(english.text('Salom, Jamshid'), 'Hello, Jamshid');
+      expect(russian.text('Salom, Jamshid'), 'Здравствуйте, Jamshid');
+      expect(cyrillic.text('Salom, Jamshid'), 'Салом, Jamshid');
+    });
+
     test('translates dynamic count labels', () {
       const english = AppLocalizations(Locale('en'));
       const russian = AppLocalizations(Locale('ru'));

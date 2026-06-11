@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_radius.dart';
+import '../../app/theme/app_semantic_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
 class ProfileCompletionBar extends StatelessWidget {
@@ -33,9 +33,9 @@ class ProfileCompletionBar extends StatelessWidget {
             ),
             Text(
               '$percent%',
-              style: Theme.of(
-                context,
-              ).textTheme.labelLarge?.copyWith(color: AppColors.success),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: context.semanticColors.success,
+              ),
             ),
           ],
         ),
@@ -48,7 +48,7 @@ class ProfileCompletionBar extends StatelessWidget {
             backgroundColor: Theme.of(
               context,
             ).colorScheme.surfaceContainerHighest,
-            color: AppColors.success,
+            color: context.semanticColors.success,
           ),
         ),
       ],

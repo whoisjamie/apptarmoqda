@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'app_radius.dart';
+import 'app_semantic_colors.dart';
 import 'app_spacing.dart';
 import 'app_text_styles.dart';
 
@@ -33,6 +34,22 @@ abstract final class AppTheme {
           outlineVariant: AppColors.outlineVariant,
         );
 
+    return _themeFrom(colorScheme, AppSemanticColors.light);
+  }
+
+  static ThemeData get dark {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: AppColors.primary,
+      brightness: Brightness.dark,
+    );
+
+    return _themeFrom(colorScheme, AppSemanticColors.dark);
+  }
+
+  static ThemeData _themeFrom(
+    ColorScheme colorScheme,
+    AppSemanticColors semanticColors,
+  ) {
     final roundedShape = RoundedRectangleBorder(
       borderRadius: AppRadius.circular(AppRadius.card),
     );
@@ -41,13 +58,24 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.surface,
+      fontFamily: AppTextStyles.fontFamily,
+      scaffoldBackgroundColor: colorScheme.surface,
       textTheme: textTheme,
+      extensions: [semanticColors],
+      splashFactory: InkSparkle.splashFactory,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
         foregroundColor: colorScheme.onSurface,
         titleTextStyle: textTheme.titleLarge,
         iconTheme: IconThemeData(color: colorScheme.onSurface),
@@ -130,7 +158,9 @@ abstract final class AppTheme {
         backgroundColor: colorScheme.surfaceContainerLowest,
         selectedColor: colorScheme.secondaryContainer,
         disabledColor: colorScheme.surfaceContainerHigh,
-        side: BorderSide(color: colorScheme.outlineVariant),
+        side: BorderSide(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.7),
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.circular(AppRadius.sm),
         ),
@@ -176,6 +206,14 @@ abstract final class AppTheme {
           vertical: AppSpacing.xs,
         ),
         minTileHeight: 56,
+      ),
+      dividerTheme: DividerThemeData(
+        color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+        thickness: 1,
+        space: 1,
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        strokeCap: StrokeCap.round,
       ),
     );
   }

@@ -59,7 +59,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
             ),
             const SizedBox(height: AppSpacing.lg),
             if (state.isLoading)
-              const AppLoadingView(message: 'Kompaniyalar yuklanmoqda...')
+              const TileListSkeleton()
             else if (state.errorMessage != null)
               AppErrorView(
                 message: state.errorMessage!,
@@ -81,12 +81,9 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                     onTap: () => context.push(RoutePaths.company(company.id)),
                     child: Row(
                       children: [
-                        CircleAvatar(
-                          child: Text(
-                            company.name.isEmpty
-                                ? 'T'
-                                : company.name.substring(0, 1).toUpperCase(),
-                          ),
+                        CompanyAvatar(
+                          name: company.name,
+                          logoUrl: company.logoUrl,
                         ),
                         const SizedBox(width: AppSpacing.md),
                         Expanded(

@@ -119,8 +119,9 @@ class JobDetailScreen extends ConsumerWidget {
                     },
                     child: Row(
                       children: [
-                        CircleAvatar(
-                          child: Text(job.company.name.characters.first),
+                        CompanyAvatar(
+                          name: job.company.name,
+                          logoUrl: job.company.logoUrl,
                         ),
                         const SizedBox(width: AppSpacing.md),
                         Expanded(

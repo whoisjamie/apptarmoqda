@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_radius.dart';
+import '../../app/theme/app_semantic_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
 class AppInfoBanner extends StatelessWidget {
@@ -54,8 +54,8 @@ class AppWarningBanner extends StatelessWidget {
       message: message,
       localizeMessage: localizeMessage,
       icon: Icons.warning_amber_rounded,
-      backgroundColor: AppColors.warningContainer,
-      foregroundColor: AppColors.onWarningContainer,
+      backgroundColor: context.semanticColors.warningContainer,
+      foregroundColor: context.semanticColors.onWarningContainer,
       action: action,
     );
   }

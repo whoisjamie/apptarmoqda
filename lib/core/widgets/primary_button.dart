@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../app/theme/app_spacing.dart';
 import 'app_button_content.dart';
@@ -25,7 +26,12 @@ class PrimaryButton extends StatelessWidget {
       width: fullWidth ? double.infinity : null,
       height: AppSpacing.controlHeight,
       child: FilledButton(
-        onPressed: isLoading ? null : onPressed,
+        onPressed: isLoading || onPressed == null
+            ? null
+            : () {
+                HapticFeedback.selectionClick();
+                onPressed!();
+              },
         child: AppButtonContent(label: label, icon: icon, isLoading: isLoading),
       ),
     );

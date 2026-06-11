@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
 class VerifiedBadge extends StatelessWidget {
@@ -9,16 +8,18 @@ class VerifiedBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.verified_rounded, size: 15, color: AppColors.primary),
+        Icon(Icons.verified_rounded, size: 15, color: color),
         const SizedBox(width: AppSpacing.xs),
         Text(
           context.tr('Tasdiqlangan'),
           style: Theme.of(
             context,
-          ).textTheme.labelMedium?.copyWith(color: AppColors.primary),
+          ).textTheme.labelMedium?.copyWith(color: color),
         ),
       ],
     );

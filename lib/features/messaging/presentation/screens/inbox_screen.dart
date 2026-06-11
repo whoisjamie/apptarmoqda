@@ -116,7 +116,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
             ],
             const SizedBox(height: AppSpacing.lg),
             if (state.isLoading)
-              const AppLoadingView(message: 'Xabarlar yuklanmoqda...')
+              const TileListSkeleton()
             else if (state.errorMessage != null && state.conversations.isEmpty)
               AppErrorView(
                 message: state.errorMessage!,

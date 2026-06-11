@@ -63,7 +63,10 @@ class _AuthenticatedSavedJobsViewState
       body: Builder(
         builder: (context) {
           if (state.isLoading && state.jobs.isEmpty) {
-            return const AppLoadingView(message: 'Saqlanganlar yuklanmoqda...');
+            return const SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              child: JobListSkeleton(),
+            );
           }
 
           if (state.errorMessage != null && state.jobs.isEmpty) {

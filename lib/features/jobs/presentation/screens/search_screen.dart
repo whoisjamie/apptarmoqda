@@ -55,17 +55,23 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             _ActiveFilterChips(query: state.query),
             const SizedBox(height: AppSpacing.sectionGap),
             if (state.isLoading)
-              const AppLoadingView(message: 'Vakansiyalar yuklanmoqda...')
+              const JobListSkeleton()
             else if (state.errorMessage != null)
               AppErrorView(
                 message: state.errorMessage!,
                 onRetry: controller.retry,
               )
             else if (state.isEmpty)
-              const AppEmptyState(
+              AppEmptyState(
                 title: 'Vakansiya topilmadi',
                 message: 'Qidiruv so‘zini yoki filtrlarni o‘zgartirib ko‘ring.',
                 icon: Icons.search_off_rounded,
+                actionLabel: state.query.hasFilters
+                    ? 'Filtrlarni tozalash'
+                    : null,
+                onAction: state.query.hasFilters
+                    ? controller.loadInitial
+                    : null,
               )
             else ...[
               SectionHeader(title: '${state.total} ta vakansiya'),
@@ -107,6 +113,8 @@ class _JobListCard extends ConsumerWidget {
     return JobCard(
       title: job.title,
       companyName: job.company.name,
+      logoUrl: job.company.logoUrl,
+      heroTag: 'job-logo-${job.id}',
       salary: job.salaryLabel,
       location: job.locationLabel,
       workType: job.workLocationLabel,

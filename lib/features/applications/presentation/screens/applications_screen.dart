@@ -57,7 +57,10 @@ class _AuthenticatedApplicationsViewState
       body: Builder(
         builder: (context) {
           if (state.isLoading && state.applications.isEmpty) {
-            return const AppLoadingView(message: 'Arizalar yuklanmoqda...');
+            return const SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              child: TileListSkeleton(),
+            );
           }
           if (state.errorMessage != null && state.applications.isEmpty) {
             return AppErrorView(

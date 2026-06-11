@@ -11,7 +11,6 @@ class CompanyHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -19,17 +18,10 @@ class CompanyHeader extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                radius: 30,
-                backgroundColor: colorScheme.primaryContainer,
-                child: Text(
-                  company.name.isEmpty
-                      ? 'T'
-                      : company.name.substring(0, 1).toUpperCase(),
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: colorScheme.onPrimaryContainer,
-                  ),
-                ),
+              CompanyAvatar(
+                name: company.name,
+                logoUrl: company.logoUrl,
+                size: 60,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

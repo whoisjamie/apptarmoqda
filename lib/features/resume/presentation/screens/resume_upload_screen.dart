@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/utils/logger.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../controllers/resume_controller.dart';
 import '../widgets/upload_resume_card.dart';
@@ -42,15 +43,20 @@ class ResumeUploadScreen extends ConsumerWidget {
   }
 
   Future<void> _pickResume(BuildContext context, WidgetRef ref) async {
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['pdf', 'doc', 'docx'],
     );
     final file = result?.files.single;
     final path = file?.path;
     if (file == null || path == null) {
+      AppLogger.debug('Resume picker cancelled');
       return;
     }
+    AppLogger.debug(
+      'Resume file selected',
+      fields: {'extension': file.extension, 'sizeBytes': file.size},
+    );
 
     final success = await ref
         .read(resumeControllerProvider.notifier)
@@ -59,6 +65,7 @@ class ResumeUploadScreen extends ConsumerWidget {
           fileName: file.name,
           sizeBytes: file.size,
         );
+    AppLogger.debug('Resume upload completed', fields: {'success': success});
     if (!context.mounted) return;
     final state = ref.read(resumeControllerProvider);
     ScaffoldMessenger.of(context).showSnackBar(

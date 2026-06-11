@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_semantic_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
 class SalaryLabel extends StatelessWidget {
@@ -12,10 +12,12 @@ class SalaryLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final salaryColor = context.semanticColors.salary;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.payments_outlined, size: 18, color: AppColors.salary),
+        Icon(Icons.payments_outlined, size: 18, color: salaryColor),
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
@@ -25,7 +27,7 @@ class SalaryLabel extends StatelessWidget {
                 (compact
                         ? Theme.of(context).textTheme.labelLarge
                         : Theme.of(context).textTheme.titleMedium)
-                    ?.copyWith(color: AppColors.salary),
+                    ?.copyWith(color: salaryColor),
           ),
         ),
       ],

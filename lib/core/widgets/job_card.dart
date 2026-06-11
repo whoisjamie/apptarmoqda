@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
 import 'app_card.dart';
+import 'company_avatar.dart';
 import 'location_label.dart';
 import 'salary_label.dart';
 import 'save_job_button.dart';
@@ -21,6 +21,8 @@ class JobCard extends StatelessWidget {
     this.experience = '2+ yil',
     this.isVerified = true,
     this.isSaved = false,
+    this.logoUrl,
+    this.heroTag,
     this.onTap,
     this.onSaveTap,
     super.key,
@@ -35,12 +37,13 @@ class JobCard extends StatelessWidget {
   final String experience;
   final bool isVerified;
   final bool isSaved;
+  final String? logoUrl;
+  final Object? heroTag;
   final VoidCallback? onTap;
   final VoidCallback? onSaveTap;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final displayCompanyName = context.trKnown(companyName);
 
     return AppCard(
@@ -52,23 +55,10 @@ class JobCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: colorScheme.primaryContainer,
-                  borderRadius: AppRadius.circular(AppRadius.lg),
-                ),
-                child: Center(
-                  child: Text(
-                    displayCompanyName.isEmpty
-                        ? '?'
-                        : displayCompanyName.characters.first,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ),
+              CompanyAvatar(
+                name: displayCompanyName,
+                logoUrl: logoUrl,
+                heroTag: heroTag,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

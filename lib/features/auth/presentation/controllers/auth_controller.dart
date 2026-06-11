@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/api/api_exception.dart';
+import '../../../../core/utils/logger.dart';
 import '../../../../core/utils/validators.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/auth_session.dart';
@@ -60,6 +61,7 @@ final class AuthController extends StateNotifier<AuthState> {
        _checkPhoneUseCase = checkPhoneUseCase,
        _signOutUseCase = signOutUseCase,
        super(const AuthState()) {
+    AppLogger.debug('Auth controller initialized');
     restoreSession();
   }
 
@@ -76,9 +78,11 @@ final class AuthController extends StateNotifier<AuthState> {
   final SignOutUseCase _signOutUseCase;
 
   Future<void> restoreSession() async {
+    AppLogger.debug('Auth restore session started');
     try {
       final session = await _repository.restoreSession();
       if (session == null) {
+        AppLogger.debug('Auth restore session completed as guest');
         state = state.copyWith(
           status: AuthStatus.unauthenticated,
           isAuthenticated: false,
@@ -90,7 +94,9 @@ final class AuthController extends StateNotifier<AuthState> {
         status: AuthStatus.authenticated,
         isAuthenticated: true,
       );
+      AppLogger.debug('Auth restore session completed as authenticated');
     } catch (_) {
+      AppLogger.warning('Auth restore session failed; clearing local tokens');
       try {
         await _repository.signOut();
       } catch (_) {
@@ -118,7 +124,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('sendSignupOtp', () async {
       await _sendSignupOtpUseCase(phone: normalizedPhone);
       state = state.copyWith(
         phone: normalizedPhone,
@@ -139,7 +145,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('verifySignupOtp', () async {
       final session = await _verifySignupOtpUseCase(
         phone: state.phone,
         otp: otp,
@@ -169,7 +175,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('createAccount', () async {
       final session = await _createAccountUseCase(
         phone: state.phone,
         username: trimmedUsername,
@@ -203,7 +209,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('signIn', () async {
       final session = await _signInUseCase(
         phone: normalizedPhone,
         password: password,
@@ -221,7 +227,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('sendForgotOtp', () async {
       await _sendForgotOtpUseCase(phone: normalizedPhone);
       state = state.copyWith(
         phone: normalizedPhone,
@@ -242,7 +248,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('verifyForgotOtp', () async {
       await _verifyForgotOtpUseCase(phone: state.phone, otp: otp);
       state = state.copyWith(
         status: AuthStatus.forgotOtpVerified,
@@ -266,7 +272,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('resetPassword', () async {
       await _resetPasswordUseCase(phone: state.phone, password: password);
       state = state.copyWith(
         status: AuthStatus.passwordReset,
@@ -283,7 +289,7 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() async {
+    return _runBool('checkUsername', () async {
       final isAvailable = await _checkUsernameUseCase(trimmedUsername);
       state = state.copyWith(
         isUsernameAvailable: isAvailable,
@@ -300,19 +306,23 @@ final class AuthController extends StateNotifier<AuthState> {
       return false;
     }
 
-    return _runBool(() => _checkPhoneUseCase(normalizedPhone));
+    return _runBool('checkPhone', () => _checkPhoneUseCase(normalizedPhone));
   }
 
   Future<void> signOut() async {
+    AppLogger.debug('Auth sign out started');
     state = state.copyWith(isLoading: true, clearError: true);
     await _signOutUseCase();
     state = const AuthState(status: AuthStatus.unauthenticated);
+    AppLogger.debug('Auth sign out completed');
   }
 
   Future<bool> _runBool(
+    String operation,
     Future<bool> Function() action, {
     bool useAvailabilityError = false,
   }) async {
+    AppLogger.debug('Auth operation started', fields: {'operation': operation});
     state = state.copyWith(
       isLoading: true,
       clearError: true,
@@ -321,11 +331,24 @@ final class AuthController extends StateNotifier<AuthState> {
     try {
       final result = await action();
       state = state.copyWith(isLoading: false);
+      AppLogger.debug(
+        'Auth operation completed',
+        fields: {'operation': operation, 'result': result},
+      );
       return result;
     } catch (error) {
       state = state.copyWith(
         isLoading: false,
         errorMessage: _messageFor(error, useAvailabilityError),
+      );
+      AppLogger.error(
+        'Auth operation failed',
+        fields: {
+          'operation': operation,
+          'errorType': error.runtimeType.toString(),
+          'apiCode': error is ApiException ? error.code : null,
+          'statusCode': error is ApiException ? error.statusCode : null,
+        },
       );
       return false;
     }
@@ -350,10 +373,12 @@ final class AuthController extends StateNotifier<AuthState> {
       status: AuthStatus.authenticated,
       successMessage: 'Tizimga muvaffaqiyatli kirdingiz.',
     );
+    AppLogger.debug('Auth session applied');
   }
 
   void _setValidationError(String message) {
     state = state.copyWith(errorMessage: message, clearSuccess: true);
+    AppLogger.warning('Auth validation failed', fields: {'message': message});
   }
 
   String _messageFor(Object error, bool useAvailabilityError) {

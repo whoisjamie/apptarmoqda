@@ -38,6 +38,8 @@ class RecommendedJobsSection extends StatelessWidget {
               child: JobCard(
                 title: job.title,
                 companyName: job.company.name,
+                logoUrl: job.company.logoUrl,
+                heroTag: 'job-logo-${job.id}',
                 location: job.locationLabel,
                 salary: job.salaryLabel,
                 workType: job.workLocationLabel,

@@ -4,11 +4,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
+import '../../../../app/theme/app_radius.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
 import '../../../jobs/domain/entities/job.dart';
+import '../../../messaging/presentation/controllers/inbox_controller.dart';
+import '../../../notifications/presentation/controllers/notifications_controller.dart';
+import '../../../resume/presentation/controllers/resume_controller.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/application_summary_card.dart';
 import '../widgets/dashboard_stat_card.dart';
@@ -52,6 +56,22 @@ class _AuthenticatedHomeViewState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(homeControllerProvider.notifier).load();
+
+      final resumeState = ref.read(resumeControllerProvider);
+      if (resumeState.resume == null && !resumeState.isLoading) {
+        ref.read(resumeControllerProvider.notifier).load();
+      }
+
+      final notificationsState = ref.read(notificationsControllerProvider);
+      if (notificationsState.notifications.isEmpty &&
+          !notificationsState.isLoading) {
+        ref.read(notificationsControllerProvider.notifier).load();
+      }
+
+      final inboxState = ref.read(inboxControllerProvider);
+      if (inboxState.conversations.isEmpty && !inboxState.isLoading) {
+        ref.read(inboxControllerProvider.notifier).load();
+      }
     });
   }
 
@@ -59,6 +79,15 @@ class _AuthenticatedHomeViewState
   Widget build(BuildContext context) {
     final state = ref.watch(homeControllerProvider);
     final dashboard = state.dashboard;
+    final resume = ref.watch(
+      resumeControllerProvider.select((resumeState) => resumeState.resume),
+    );
+    final firstName = resume?.basics.firstname.trim() ?? '';
+    final unreadNotifications = ref.watch(
+      notificationsControllerProvider.select(
+        (notificationsState) => notificationsState.unreadCount,
+      ),
+    );
 
     return TarmoqdaScaffold(
       title: 'Bosh sahifa',
@@ -67,74 +96,97 @@ class _AuthenticatedHomeViewState
         IconButton(
           tooltip: context.tr('Bildirishnomalar'),
           onPressed: () => context.push(RoutePaths.notifications),
-          icon: const Icon(Icons.notifications_none_rounded),
+          icon: Badge(
+            isLabelVisible: unreadNotifications > 0,
+            label: Text(
+              unreadNotifications > 9 ? '9+' : '$unreadNotifications',
+            ),
+            child: const Icon(Icons.notifications_none_rounded),
+          ),
         ),
       ],
-      body: Builder(
-        builder: (context) {
-          if (state.isLoading && dashboard == null) {
-            return const AppLoadingView(message: 'Bosh sahifa yuklanmoqda...');
-          }
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        child: Builder(
+          key: ValueKey(
+            state.isLoading && dashboard == null
+                ? 'loading'
+                : state.errorMessage != null && dashboard == null
+                ? 'error'
+                : 'content',
+          ),
+          builder: (context) {
+            if (state.isLoading && dashboard == null) {
+              return const _HomeSkeleton();
+            }
 
-          if (state.errorMessage != null && dashboard == null) {
-            return AppErrorView(
-              message: state.errorMessage!,
-              onRetry: ref.read(homeControllerProvider.notifier).load,
-            );
-          }
+            if (state.errorMessage != null && dashboard == null) {
+              return AppErrorView(
+                message: state.errorMessage!,
+                onRetry: ref.read(homeControllerProvider.notifier).load,
+              );
+            }
 
-          return RefreshIndicator(
-            onRefresh: ref.read(homeControllerProvider.notifier).load,
-            child: ListView(
-              children: [
-                const ScreenHeader(
-                  title: 'Salom',
-                  subtitle: 'Bugun sizga mos ishlarni ko‘rib chiqing.',
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                _SearchEntry(onTap: () => context.go(RoutePaths.search)),
-                const SizedBox(height: AppSpacing.sectionGap),
-                if (dashboard != null) ...[
-                  Row(
-                    children: [
-                      DashboardStatCard(
-                        label: 'Arizalar',
-                        value: dashboard.stats.applications,
-                        icon: Icons.assignment_outlined,
-                        onTap: () => context.push(RoutePaths.applications),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      DashboardStatCard(
-                        label: 'Saqlanganlar',
-                        value: dashboard.stats.savedJobs,
-                        icon: Icons.bookmark_outline_rounded,
-                        onTap: () => context.go(RoutePaths.saved),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      DashboardStatCard(
-                        label: 'Suhbatlar',
-                        value: dashboard.stats.interviews,
-                        icon: Icons.event_available_outlined,
-                        onTap: () => context.push(RoutePaths.interviews),
-                      ),
-                    ],
+            return RefreshIndicator(
+              onRefresh: ref.read(homeControllerProvider.notifier).load,
+              child: ListView(
+                children: [
+                  ScreenHeader(
+                    title: firstName.isEmpty ? 'Salom' : 'Salom, $firstName',
+                    subtitle: 'Bugun sizga mos ishlarni ko‘rib chiqing.',
                   ),
+                  const SizedBox(height: AppSpacing.lg),
+                  _SearchEntry(onTap: () => context.go(RoutePaths.search)),
                   const SizedBox(height: AppSpacing.sectionGap),
-                  ApplicationSummaryCard(
-                    recentActivity: dashboard.recentActivity,
+                  if (resume != null && resume.completion < 1) ...[
+                    _ProfileCompletionNudge(
+                      completion: resume.completion,
+                      onTap: () => context.go(RoutePaths.profile),
+                    ),
+                    const SizedBox(height: AppSpacing.sectionGap),
+                  ],
+                  if (dashboard != null) ...[
+                    Row(
+                      children: [
+                        DashboardStatCard(
+                          label: 'Arizalar',
+                          value: dashboard.stats.applications,
+                          icon: Icons.assignment_outlined,
+                          onTap: () => context.push(RoutePaths.applications),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        DashboardStatCard(
+                          label: 'Saqlanganlar',
+                          value: dashboard.stats.savedJobs,
+                          icon: Icons.bookmark_outline_rounded,
+                          onTap: () => context.go(RoutePaths.saved),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        DashboardStatCard(
+                          label: 'Suhbatlar',
+                          value: dashboard.stats.interviews,
+                          icon: Icons.event_available_outlined,
+                          onTap: () => context.push(RoutePaths.interviews),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sectionGap),
+                    ApplicationSummaryCard(
+                      recentActivity: dashboard.recentActivity,
+                    ),
+                    const SizedBox(height: AppSpacing.sectionGap),
+                  ],
+                  RecommendedJobsSection(
+                    jobs: state.recommendedJobs,
+                    savingJobId: state.savingJobId,
+                    onJobTap: _openJobDetail,
+                    onSaveTap: _toggleSave,
                   ),
-                  const SizedBox(height: AppSpacing.sectionGap),
                 ],
-                RecommendedJobsSection(
-                  jobs: state.recommendedJobs,
-                  savingJobId: state.savingJobId,
-                  onJobTap: _openJobDetail,
-                  onSaveTap: _toggleSave,
-                ),
-              ],
-            ),
-          );
-        },
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -230,10 +282,129 @@ class _SearchEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Semantics(
+      button: true,
+      label: context.tr('Ish qidirish'),
+      child: Material(
+        color: colorScheme.surfaceContainerHigh,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            height: AppSpacing.controlHeight + 8,
+            child: Row(
+              children: [
+                const SizedBox(width: AppSpacing.md),
+                Icon(Icons.search_rounded, color: colorScheme.onSurfaceVariant),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    context.tr('Ish qidirish'),
+                    style: theme.textTheme.bodyMedium,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProfileCompletionNudge extends StatelessWidget {
+  const _ProfileCompletionNudge({
+    required this.completion,
+    required this.onTap,
+  });
+
+  final double completion;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return AppCard(
       onTap: onTap,
-      child: const AbsorbPointer(
-        child: AppSearchField(hintText: 'Ish qidirish'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ProfileCompletionBar(value: completion),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.tr(
+                    'To‘liq profil ish beruvchilar e’tiborini ko‘proq tortadi.',
+                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HomeSkeleton extends StatelessWidget {
+  const _HomeSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AppSkeleton(width: 160, height: 24),
+          const SizedBox(height: AppSpacing.sm),
+          const AppSkeleton(width: 240, height: 14),
+          const SizedBox(height: AppSpacing.lg),
+          AppSkeleton(
+            height: AppSpacing.controlHeight + 8,
+            borderRadius: AppRadius.circular(AppRadius.pill),
+          ),
+          const SizedBox(height: AppSpacing.sectionGap),
+          Row(
+            children: [
+              for (var i = 0; i < 3; i++) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.sm),
+                const Expanded(
+                  child: AppCard(
+                    padding: EdgeInsets.all(AppSpacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppSkeleton.circle(size: 36),
+                        SizedBox(height: AppSpacing.sm),
+                        AppSkeleton(width: 40, height: 22),
+                        SizedBox(height: AppSpacing.xs),
+                        AppSkeleton(width: 64, height: 12),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sectionGap),
+          const JobListSkeleton(itemCount: 2),
+        ],
       ),
     );
   }

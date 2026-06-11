@@ -53,6 +53,13 @@ final class AppLocalizations {
       locale.languageCode == 'uz' ? 'uzCyrl' : locale.languageCode;
 
   String? _translateDynamic(String source) {
+    final greeting = RegExp(r'^Salom, (.+)$').firstMatch(source);
+    if (greeting != null) {
+      final name = greeting.group(1)!;
+      if (_isUzbekCyrillic) return 'Салом, $name';
+      if (locale.languageCode == 'ru') return 'Здравствуйте, $name';
+      if (locale.languageCode == 'en') return 'Hello, $name';
+    }
     final count = RegExp(r'^(\d+) ta (.+)$').firstMatch(source);
     if (count != null) {
       final amount = count.group(1)!;
@@ -1057,6 +1064,11 @@ const _translations = <String, Map<String, String>>{
     'en': 'Profile completion',
     'ru': 'Заполнение профиля',
   },
+  'To‘liq profil ish beruvchilar e’tiborini ko‘proq tortadi.': {
+    'en': 'A complete profile gets more attention from employers.',
+    'ru': 'Полный профиль привлекает больше внимания работодателей.',
+  },
+  'Filtrlarni tozalash': {'en': 'Clear filters', 'ru': 'Сбросить фильтры'},
   'Hali to‘ldirilmagan': {'en': 'Not filled in yet', 'ru': 'Пока не заполнено'},
   'Masofaviy': {'en': 'Remote', 'ru': 'Удалённо'},
   'Fayl yuklangan. Yangi fayl yuklasangiz, u almashtiriladi.': {

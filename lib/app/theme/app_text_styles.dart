@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppTextStyles {
-  static const fontFamily = 'Roboto';
+  static const fontFamily = 'Inter';
 
   static TextTheme textTheme(ColorScheme colorScheme) {
     return TextTheme(
@@ -9,25 +9,28 @@ abstract final class AppTextStyles {
         color: colorScheme.onSurface,
         fontSize: 28,
         fontWeight: FontWeight.w800,
-        letterSpacing: 0,
+        letterSpacing: -0.5,
+        height: 1.15,
       ),
       headlineSmall: TextStyle(
         color: colorScheme.onSurface,
         fontSize: 24,
         fontWeight: FontWeight.w800,
-        letterSpacing: 0,
+        letterSpacing: -0.4,
+        height: 1.15,
       ),
       titleLarge: TextStyle(
         color: colorScheme.onSurface,
         fontSize: 20,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0,
+        letterSpacing: -0.2,
       ),
       titleMedium: TextStyle(
         color: colorScheme.onSurface,
         fontSize: 16,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0,
+        letterSpacing: -0.1,
+        height: 1.3,
       ),
       titleSmall: TextStyle(
         color: colorScheme.onSurface,
@@ -56,12 +59,12 @@ abstract final class AppTextStyles {
       labelLarge: const TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0,
+        letterSpacing: 0.1,
       ),
       labelMedium: const TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0,
+        letterSpacing: 0.1,
       ),
     );
   }

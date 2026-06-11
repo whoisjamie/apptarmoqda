@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/localization/app_localizations.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/utils/logger.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 import '../../../auth/presentation/controllers/auth_state.dart';
@@ -210,15 +211,20 @@ class _AuthenticatedProfileViewState
   }
 
   Future<void> _pickAvatar() async {
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['jpg', 'jpeg', 'png', 'webp'],
     );
     final file = result?.files.single;
     final path = file?.path;
     if (file == null || path == null) {
+      AppLogger.debug('Avatar picker cancelled');
       return;
     }
+    AppLogger.debug(
+      'Avatar file selected',
+      fields: {'extension': file.extension, 'sizeBytes': file.size},
+    );
 
     final success = await ref
         .read(resumeControllerProvider.notifier)
@@ -227,6 +233,7 @@ class _AuthenticatedProfileViewState
           fileName: file.name,
           sizeBytes: file.size,
         );
+    AppLogger.debug('Avatar upload completed', fields: {'success': success});
     if (!mounted) {
       return;
     }

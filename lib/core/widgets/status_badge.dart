@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/localization/app_localizations.dart';
-import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_radius.dart';
+import '../../app/theme/app_semantic_colors.dart';
 import '../../app/theme/app_spacing.dart';
 
 class StatusBadge extends StatelessWidget {
@@ -63,7 +63,11 @@ class ApplicationStageBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final normalized = stage.toLowerCase();
-    final config = _configFor(normalized, Theme.of(context).colorScheme);
+    final config = _configFor(
+      normalized,
+      Theme.of(context).colorScheme,
+      context.semanticColors,
+    );
 
     return StatusBadge(
       label: config.label,
@@ -73,7 +77,11 @@ class ApplicationStageBadge extends StatelessWidget {
     );
   }
 
-  _ApplicationStageConfig _configFor(String stage, ColorScheme colorScheme) {
+  _ApplicationStageConfig _configFor(
+    String stage,
+    ColorScheme colorScheme,
+    AppSemanticColors semanticColors,
+  ) {
     return switch (stage) {
       'applied' => _ApplicationStageConfig(
         label: 'Yuborilgan',
@@ -87,23 +95,23 @@ class ApplicationStageBadge extends StatelessWidget {
         backgroundColor: colorScheme.secondaryContainer,
         foregroundColor: colorScheme.onSecondaryContainer,
       ),
-      'interview' => const _ApplicationStageConfig(
+      'interview' => _ApplicationStageConfig(
         label: 'Suhbat',
         icon: Icons.event_available_outlined,
-        backgroundColor: AppColors.warningContainer,
-        foregroundColor: AppColors.onWarningContainer,
+        backgroundColor: semanticColors.warningContainer,
+        foregroundColor: semanticColors.onWarningContainer,
       ),
-      'offer' => const _ApplicationStageConfig(
+      'offer' => _ApplicationStageConfig(
         label: 'Taklif',
         icon: Icons.workspace_premium_outlined,
-        backgroundColor: AppColors.successContainer,
-        foregroundColor: AppColors.onSuccessContainer,
+        backgroundColor: semanticColors.successContainer,
+        foregroundColor: semanticColors.onSuccessContainer,
       ),
-      'hired' => const _ApplicationStageConfig(
+      'hired' => _ApplicationStageConfig(
         label: 'Ishga qabul',
         icon: Icons.check_circle_outline_rounded,
-        backgroundColor: AppColors.successContainer,
-        foregroundColor: AppColors.onSuccessContainer,
+        backgroundColor: semanticColors.successContainer,
+        foregroundColor: semanticColors.onSuccessContainer,
       ),
       'rejected' => _ApplicationStageConfig(
         label: 'Rad etilgan',

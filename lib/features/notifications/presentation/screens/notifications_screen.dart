@@ -120,7 +120,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               ),
             const SizedBox(height: AppSpacing.lg),
             if (state.isLoading)
-              const AppLoadingView(message: 'Bildirishnomalar yuklanmoqda...')
+              const TileListSkeleton()
             else if (state.errorMessage != null && state.notifications.isEmpty)
               AppErrorView(
                 message: state.errorMessage!,

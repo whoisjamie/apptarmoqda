@@ -75,7 +75,10 @@ class _AuthenticatedInterviewsViewState
     return TarmoqdaScaffold(
       title: 'Suhbatlar',
       body: state.isLoadingInterviews && state.interviews.isEmpty
-          ? const AppLoadingView(message: 'Suhbatlar yuklanmoqda...')
+          ? const SingleChildScrollView(
+              physics: NeverScrollableScrollPhysics(),
+              child: TileListSkeleton(),
+            )
           : state.interviewsErrorMessage != null && state.interviews.isEmpty
           ? AppErrorView(
               message: state.interviewsErrorMessage!,
