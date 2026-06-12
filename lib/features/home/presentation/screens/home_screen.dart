@@ -27,8 +27,7 @@ class HomeScreen extends ConsumerWidget {
 
     if (authState.status == AuthStatus.unknown) {
       return const TarmoqdaScaffold(
-        title: 'Bosh sahifa',
-        showBackButton: false,
+        showAppBar: false,
         body: AppLoadingView(message: 'Sessiya tekshirilmoqda...'),
       );
     }
@@ -90,21 +89,7 @@ class _AuthenticatedHomeViewState
     );
 
     return TarmoqdaScaffold(
-      title: 'Bosh sahifa',
-      showBackButton: false,
-      actions: [
-        IconButton(
-          tooltip: context.tr('Bildirishnomalar'),
-          onPressed: () => context.push(RoutePaths.notifications),
-          icon: Badge(
-            isLabelVisible: unreadNotifications > 0,
-            label: Text(
-              unreadNotifications > 9 ? '9+' : '$unreadNotifications',
-            ),
-            child: const Icon(Icons.notifications_none_rounded),
-          ),
-        ),
-      ],
+      showAppBar: false,
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
         child: Builder(
@@ -121,9 +106,16 @@ class _AuthenticatedHomeViewState
             }
 
             if (state.errorMessage != null && dashboard == null) {
-              return AppErrorView(
-                message: state.errorMessage!,
-                onRetry: ref.read(homeControllerProvider.notifier).load,
+              return Column(
+                children: [
+                  _HomeTopBar(unreadNotifications: unreadNotifications),
+                  Expanded(
+                    child: AppErrorView(
+                      message: state.errorMessage!,
+                      onRetry: ref.read(homeControllerProvider.notifier).load,
+                    ),
+                  ),
+                ],
               );
             }
 
@@ -131,10 +123,9 @@ class _AuthenticatedHomeViewState
               onRefresh: ref.read(homeControllerProvider.notifier).load,
               child: ListView(
                 children: [
-                  ScreenHeader(
-                    title: firstName.isEmpty ? 'Salom' : 'Salom, $firstName',
-                    subtitle: 'Bugun sizga mos ishlarni ko‘rib chiqing.',
-                  ),
+                  _HomeTopBar(unreadNotifications: unreadNotifications),
+                  const SizedBox(height: AppSpacing.xl),
+                  _GreetingBlock(firstName: firstName),
                   const SizedBox(height: AppSpacing.lg),
                   _SearchEntry(onTap: () => context.go(RoutePaths.search)),
                   const SizedBox(height: AppSpacing.sectionGap),
@@ -223,10 +214,11 @@ class _GuestHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TarmoqdaScaffold(
-      title: 'Bosh sahifa',
-      showBackButton: false,
+      showAppBar: false,
       body: ListView(
         children: [
+          const _HomeTopBar(),
+          const SizedBox(height: AppSpacing.xl),
           const ScreenHeader(
             title: 'Ish qidirishni boshlang',
             subtitle:
@@ -268,6 +260,119 @@ class _GuestHomeView extends StatelessWidget {
             title: 'Mehmon rejimi',
             message:
                 'Ish qidirish ochiq. Saqlash va ariza yuborish uchun tizimga kirish kerak bo‘ladi.',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Brand row shown instead of an app bar: logo + wordmark on the left,
+/// notification bell on the right for signed-in users.
+class _HomeTopBar extends StatelessWidget {
+  const _HomeTopBar({this.unreadNotifications});
+
+  final int? unreadNotifications;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final unread = unreadNotifications;
+
+    return Row(
+      children: [
+        const BrandLogo(size: 30),
+        const SizedBox(width: AppSpacing.sm),
+        Text(
+          'TARMOQDA',
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.5,
+            color: colorScheme.primary,
+          ),
+        ),
+        const Spacer(),
+        if (unread != null)
+          IconButton.filledTonal(
+            tooltip: context.tr('Bildirishnomalar'),
+            onPressed: () => context.push(RoutePaths.notifications),
+            icon: Badge(
+              isLabelVisible: unread > 0,
+              label: Text(unread > 9 ? '9+' : '$unread'),
+              child: const Icon(Icons.notifications_none_rounded),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _GreetingBlock extends StatelessWidget {
+  const _GreetingBlock({required this.firstName});
+
+  final String firstName;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final greeting = firstName.isEmpty ? 'Salom' : 'Salom, $firstName';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '${context.tr(greeting)} 👋',
+          style: theme.textTheme.headlineMedium,
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          context.tr('Bugun sizga mos ishlarni ko‘rib chiqing.'),
+          style: theme.textTheme.bodyLarge?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ProfileCompletionNudge extends StatelessWidget {
+  const _ProfileCompletionNudge({
+    required this.completion,
+    required this.onTap,
+  });
+
+  final double completion;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return AppCard(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ProfileCompletionBar(value: completion),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  context.tr(
+                    'To‘liq profil ish beruvchilar e’tiborini ko‘proq tortadi.',
+                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ],
           ),
         ],
       ),
@@ -318,49 +423,6 @@ class _SearchEntry extends StatelessWidget {
   }
 }
 
-class _ProfileCompletionNudge extends StatelessWidget {
-  const _ProfileCompletionNudge({
-    required this.completion,
-    required this.onTap,
-  });
-
-  final double completion;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return AppCard(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ProfileCompletionBar(value: completion),
-          const SizedBox(height: AppSpacing.md),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.tr(
-                    'To‘liq profil ish beruvchilar e’tiborini ko‘proq tortadi.',
-                  ),
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _HomeSkeleton extends StatelessWidget {
   const _HomeSkeleton();
 
@@ -371,7 +433,21 @@ class _HomeSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AppSkeleton(width: 160, height: 24),
+          Row(
+            children: [
+              const AppSkeleton.circle(size: 30),
+              const SizedBox(width: AppSpacing.sm),
+              const AppSkeleton(width: 120, height: 16),
+              const Spacer(),
+              AppSkeleton(
+                width: 40,
+                height: 40,
+                borderRadius: AppRadius.circular(AppRadius.pill),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          const AppSkeleton(width: 180, height: 26),
           const SizedBox(height: AppSpacing.sm),
           const AppSkeleton(width: 240, height: 14),
           const SizedBox(height: AppSpacing.lg),

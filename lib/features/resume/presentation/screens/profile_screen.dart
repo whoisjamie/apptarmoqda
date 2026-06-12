@@ -25,8 +25,7 @@ class ProfileScreen extends ConsumerWidget {
 
     if (authState.status == AuthStatus.unknown) {
       return const TarmoqdaScaffold(
-        title: 'Profil',
-        showBackButton: false,
+        showAppBar: false,
         body: AppLoadingView(message: 'Sessiya tekshirilmoqda...'),
       );
     }
@@ -63,8 +62,7 @@ class _AuthenticatedProfileViewState
     final resume = state.resume;
 
     return TarmoqdaScaffold(
-      title: 'Profil',
-      showBackButton: false,
+      showAppBar: false,
       body: Builder(
         builder: (context) {
           if (state.isLoading && resume == null) {
@@ -258,10 +256,14 @@ class _GuestProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TarmoqdaScaffold(
-      title: 'Profil',
-      showBackButton: false,
+      showAppBar: false,
       body: ListView(
         children: [
+          const ScreenHeader(
+            title: 'Profil',
+            subtitle: 'Rezyume va ish xohishlaringizni boshqaring.',
+          ),
+          const SizedBox(height: AppSpacing.sectionGap),
           const AppEmptyState(
             title: 'Profilni ko‘rish uchun tizimga kiring',
             message:

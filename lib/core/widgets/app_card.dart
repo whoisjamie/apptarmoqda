@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_radius.dart';
 import '../../app/theme/app_spacing.dart';
+import 'animated_pressable.dart';
 
 class AppCard extends StatelessWidget {
   const AppCard({
@@ -24,7 +25,7 @@ class AppCard extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final borderRadius = AppRadius.circular(AppRadius.card);
 
-    return Container(
+    final card = Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: backgroundColor ?? colorScheme.surfaceContainerLowest,
@@ -55,5 +56,11 @@ class AppCard extends StatelessWidget {
         ),
       ),
     );
+
+    if (onTap == null) {
+      return card;
+    }
+
+    return AnimatedPressable(pressedScale: 0.98, child: card);
   }
 }

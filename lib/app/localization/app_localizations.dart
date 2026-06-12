@@ -1069,6 +1069,14 @@ const _translations = <String, Map<String, String>>{
     'ru': 'Полный профиль привлекает больше внимания работодателей.',
   },
   'Filtrlarni tozalash': {'en': 'Clear filters', 'ru': 'Сбросить фильтры'},
+  'Yoqqan ishlaringizni shu yerda saqlab boring.': {
+    'en': 'Keep the jobs you like saved here.',
+    'ru': 'Сохраняйте понравившиеся вакансии здесь.',
+  },
+  'Rezyume va ish xohishlaringizni boshqaring.': {
+    'en': 'Manage your resume and job preferences.',
+    'ru': 'Управляйте резюме и предпочтениями по работе.',
+  },
   'Hali to‘ldirilmagan': {'en': 'Not filled in yet', 'ru': 'Пока не заполнено'},
   'Masofaviy': {'en': 'Remote', 'ru': 'Удалённо'},
   'Fayl yuklangan. Yangi fayl yuklasangiz, u almashtiriladi.': {

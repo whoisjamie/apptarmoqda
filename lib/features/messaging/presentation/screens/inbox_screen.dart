@@ -28,8 +28,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
 
     if (authState.status == AuthStatus.unknown) {
       return const TarmoqdaScaffold(
-        title: 'Xabarlar',
-        showBackButton: false,
+        showAppBar: false,
         body: AppLoadingView(message: 'Sessiya tekshirilmoqda...'),
       );
     }
@@ -37,10 +36,14 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     if (!authState.isAuthenticated) {
       _loaded = false;
       return TarmoqdaScaffold(
-        title: 'Xabarlar',
-        showBackButton: false,
+        showAppBar: false,
         body: ListView(
           children: [
+            const ScreenHeader(
+              title: 'Xabarlar',
+              subtitle: 'Ish beruvchilar bilan yozishmalar',
+            ),
+            const SizedBox(height: AppSpacing.sectionGap),
             const AppEmptyState(
               icon: Icons.lock_outline_rounded,
               title: 'Tizimga kiring',
@@ -67,15 +70,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
     }
 
     return TarmoqdaScaffold(
-      title: 'Xabarlar',
-      showBackButton: false,
-      actions: [
-        IconButton(
-          tooltip: context.tr('Bildirishnomalar'),
-          onPressed: () => context.push(RoutePaths.notifications),
-          icon: const Icon(Icons.notifications_none_rounded),
-        ),
-      ],
+      showAppBar: false,
       body: RefreshIndicator(
         onRefresh: () => ref.read(inboxControllerProvider.notifier).load(),
         child: ListView(
@@ -91,6 +86,12 @@ class _InboxScreenState extends ConsumerState<InboxScreen> {
                         : 'Ish beruvchilar bilan yozishmalar',
                   ),
                 ),
+                IconButton.filledTonal(
+                  tooltip: context.tr('Bildirishnomalar'),
+                  onPressed: () => context.push(RoutePaths.notifications),
+                  icon: const Icon(Icons.notifications_none_rounded),
+                ),
+                const SizedBox(width: AppSpacing.xs),
                 IconButton.filledTonal(
                   tooltip: context.tr('Yangilash'),
                   onPressed: state.isRefreshing

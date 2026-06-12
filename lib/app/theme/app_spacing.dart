@@ -10,6 +10,6 @@ abstract final class AppSpacing {
   static const double screenHorizontal = 16;
   static const double screenVertical = 16;
   static const double sectionGap = 20;
-  static const double controlHeight = 48;
-  static const double compactControlHeight = 40;
+  static const double controlHeight = 52;
+  static const double compactControlHeight = 44;
 }

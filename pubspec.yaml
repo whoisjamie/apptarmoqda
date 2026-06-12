@@ -72,6 +72,7 @@ flutter:
 
   assets:
     - .env.example
+    - assets/images/
 
   fonts:
     - family: Inter

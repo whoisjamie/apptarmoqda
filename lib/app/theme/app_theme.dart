@@ -91,22 +91,28 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(AppSpacing.controlHeight),
-          shape: const StadiumBorder(),
-          textStyle: textTheme.labelLarge,
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.circular(AppRadius.button),
+          ),
+          textStyle: textTheme.labelLarge?.copyWith(fontSize: 15),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(AppSpacing.controlHeight),
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.circular(AppRadius.button),
+          ),
           side: BorderSide(color: colorScheme.outlineVariant),
-          textStyle: textTheme.labelLarge,
+          textStyle: textTheme.labelLarge?.copyWith(fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           minimumSize: const Size(64, AppSpacing.compactControlHeight),
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: AppRadius.circular(AppRadius.md),
+          ),
           textStyle: textTheme.labelLarge,
         ),
       ),
@@ -142,11 +148,19 @@ abstract final class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: colorScheme.surfaceContainer,
-        indicatorColor: colorScheme.secondaryContainer,
-        height: 78,
+        backgroundColor: colorScheme.surfaceContainerLow,
+        indicatorColor: colorScheme.primaryContainer,
+        height: 72,
         elevation: 0,
-        labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return textTheme.labelMedium?.copyWith(color: colorScheme.primary);
+          }
+          return textTheme.labelMedium?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          );
+        }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return IconThemeData(color: colorScheme.onPrimaryContainer);
@@ -174,6 +188,8 @@ abstract final class AppTheme {
         backgroundColor: colorScheme.surface,
         modalBackgroundColor: colorScheme.surface,
         surfaceTintColor: colorScheme.surfaceTint,
+        showDragHandle: true,
+        dragHandleColor: colorScheme.outlineVariant,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppRadius.xl),

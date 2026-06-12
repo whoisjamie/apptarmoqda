@@ -21,8 +21,7 @@ class SavedJobsScreen extends ConsumerWidget {
 
     if (authState.status == AuthStatus.unknown) {
       return const TarmoqdaScaffold(
-        title: 'Saqlanganlar',
-        showBackButton: false,
+        showAppBar: false,
         body: AppLoadingView(message: 'Sessiya tekshirilmoqda...'),
       );
     }
@@ -58,8 +57,7 @@ class _AuthenticatedSavedJobsViewState
     final state = ref.watch(savedJobsControllerProvider);
 
     return TarmoqdaScaffold(
-      title: 'Saqlanganlar',
-      showBackButton: false,
+      showAppBar: false,
       body: Builder(
         builder: (context) {
           if (state.isLoading && state.jobs.isEmpty) {
@@ -144,10 +142,14 @@ class _GuestSavedJobsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TarmoqdaScaffold(
-      title: 'Saqlanganlar',
-      showBackButton: false,
+      showAppBar: false,
       body: ListView(
         children: [
+          const ScreenHeader(
+            title: 'Saqlangan vakansiyalar',
+            subtitle: 'Yoqqan ishlaringizni shu yerda saqlab boring.',
+          ),
+          const SizedBox(height: AppSpacing.sectionGap),
           const AppEmptyState(
             title: 'Saqlangan vakansiyalarni ko‘rish uchun tizimga kiring',
             message:

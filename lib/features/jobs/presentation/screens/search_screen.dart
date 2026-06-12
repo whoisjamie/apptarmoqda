@@ -41,8 +41,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final controller = ref.read(jobSearchControllerProvider.notifier);
 
     return TarmoqdaScaffold(
-      title: 'Ish qidirish',
-      showBackButton: false,
+      showAppBar: false,
       body: RefreshIndicator(
         onRefresh: controller.retry,
         child: ListView(

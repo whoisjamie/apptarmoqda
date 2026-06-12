@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/theme/app_spacing.dart';
+import 'animated_pressable.dart';
 import 'app_button_content.dart';
 
 class DangerButton extends StatelessWidget {
@@ -23,26 +24,30 @@ class DangerButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final enabled = !isLoading && onPressed != null;
 
-    return SizedBox(
-      width: fullWidth ? double.infinity : null,
-      height: AppSpacing.controlHeight,
-      child: FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: colorScheme.error,
-          foregroundColor: colorScheme.onError,
-        ),
-        onPressed: isLoading || onPressed == null
-            ? null
-            : () {
-                HapticFeedback.mediumImpact();
-                onPressed!();
-              },
-        child: AppButtonContent(
-          label: label,
-          icon: icon,
-          isLoading: isLoading,
-          progressColor: colorScheme.onError,
+    return AnimatedPressable(
+      enabled: enabled,
+      child: SizedBox(
+        width: fullWidth ? double.infinity : null,
+        height: AppSpacing.controlHeight,
+        child: FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: colorScheme.error,
+            foregroundColor: colorScheme.onError,
+          ),
+          onPressed: !enabled
+              ? null
+              : () {
+                  HapticFeedback.mediumImpact();
+                  onPressed!();
+                },
+          child: AppButtonContent(
+            label: label,
+            icon: icon,
+            isLoading: isLoading,
+            progressColor: colorScheme.onError,
+          ),
         ),
       ),
     );

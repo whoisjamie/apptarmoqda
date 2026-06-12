@@ -7,6 +7,7 @@ import '../../../app/router/route_names.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../core/widgets/brand_logo.dart';
 import '../../../core/widgets/tarmoqda_scaffold.dart';
 import 'controllers/auth_controller.dart';
 import 'controllers/auth_state.dart';
@@ -54,8 +55,9 @@ class SplashScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 84,
-                  height: 84,
+                  width: 96,
+                  height: 96,
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: AppRadius.circular(AppRadius.xl),
@@ -67,11 +69,7 @@ class SplashScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(
-                    Icons.hub_rounded,
-                    color: AppColors.primary,
-                    size: 42,
-                  ),
+                  child: const BrandLogo(size: 64),
                 ),
                 const SizedBox(height: AppSpacing.xl),
                 Text(
