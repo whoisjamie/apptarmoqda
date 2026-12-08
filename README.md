@@ -1,8 +1,19 @@
-# tarmoqda_candidate
+# Tarmoqda Candidate for Flutter
 
-A new Flutter project.
+Flutter client for candidates on the Tarmoqda recruitment platform. This repository contains the Flutter implementation. The [Kotlin Multiplatform app](https://github.com/whoisjamie/tarmoqda-kmp) lives separately.
 
 ## Getting Started
+
+Use a Flutter release that includes Dart 3.10.4 or newer within the Dart 3 series. From the repository root, run:
+
+```sh
+flutter pub get
+flutter run
+```
+
+To use a development backend, run `flutter run --dart-define=API_BASE_URL=https://your-development-api.example/v1`. The default API URL is defined in `lib/app/config/env.dart`.
+
+Run `flutter analyze` and `flutter test` for local checks. App configuration, routing, and localization live in `lib/app`. Shared API and storage code live in `lib/core`.
 
 This project is a starting point for a Flutter application.
 
